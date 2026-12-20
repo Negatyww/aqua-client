@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AQUA – Minecraft client</title>
+<meta name="claude:search" content="Landing page for AQUA, a Minecraft 1.20.1 Fabric client based on ThunderHack Recode. Dark, water-themed page with animated ripples that follow the cursor, install steps, a download button and an English, Russian and Polish language switcher. Looks like a modern game client website.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --deep:#04161f; --mid:#0a2b38; --aqua:#3ee6d0; --foam:#e8fbf8; --muted:#8fb3b8; --line:#17414d;
+  --bg:var(--deep); --text:var(--foam); --panel:#082330; --onaqua:#032028;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){color-scheme:light;--bg:#effaf8;--text:#04252e;--muted:#3d6670;--panel:#ffffff;--line:#bfe3de;--aqua:#00a896;--mid:#d8f2ee;--onaqua:#ffffff}
+}
+:root[data-theme="light"]{color-scheme:light;--bg:#effaf8;--text:#04252e;--muted:#3d6670;--panel:#ffffff;--line:#bfe3de;--aqua:#00a896;--mid:#d8f2ee;--onaqua:#ffffff}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 "Manrope",system-ui,sans-serif}
+h1,h2,h3{font-family:"Onest","Manrope",sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+code{background:var(--mid);padding:2px 7px;border-radius:6px;font-size:.95em}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,var(--mid),var(--bg) 70%)}
+#water{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;padding-bottom:12vh;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) 24px 0;max-width:1080px;margin:0 auto;z-index:2}
+.logo{font:800 1.25rem "Onest",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--aqua);transform:rotate(-45deg);display:block}
+.right{display:flex;align-items:center;gap:18px}
+.right a.gh{font-size:.95rem;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.right a.gh:hover{color:var(--aqua)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.lang button{border:0;background:none;color:var(--muted);font:600 .85rem "Manrope",sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--aqua);color:var(--onaqua)}
+h1{font-size:clamp(3rem,10vw,7.5rem);font-weight:800;max-width:12ch}
+.lead{max-width:46ch;color:var(--muted);margin:22px 0 32px;font-size:1.15rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--aqua);transition:transform .2s,background .2s}
+.btn.main{background:var(--aqua);color:var(--onaqua)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:rgba(62,230,208,.12)}
+.hint{position:absolute;right:24px;bottom:24px;font-size:.85rem;color:var(--muted)}
+
+section{padding:110px 0}
+h2{font-size:clamp(2rem,5vw,3.4rem);max-width:16ch}
+.sub{color:var(--muted);max-width:52ch;margin:16px 0 0}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;align-items:start}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.steps li{counter-increment:s;display:flex;gap:18px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font:800 1.4rem "Onest",sans-serif;color:var(--aqua);min-width:1.4rem}
+ol.steps a{color:var(--aqua)}
+.preview{position:sticky;top:24px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.preview h3{font-size:1.1rem;color:var(--muted);font-weight:500;margin-bottom:18px}
+.hud{display:flex;flex-direction:column;gap:10px}
+.hud div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:var(--mid)}
+.hud span:last-child{color:var(--aqua);font-weight:600}
+
+.stats{display:flex;flex-wrap:wrap;gap:48px;margin-top:48px}
+.stats div{max-width:200px}
+.stats strong{font:800 2.6rem "Onest",sans-serif;display:block;line-height:1}
+.stats span{color:var(--muted);font-size:.95rem}
+
+.dl{background:var(--mid);border-top:1px solid var(--line)}
+.dl .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-direction:column;gap:14px}
+.note{max-width:66ch;margin:0}
+
+#snd{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);color:var(--text);font:600 .85rem "Manrope",sans-serif;cursor:pointer}
+#snd:hover{border-color:var(--aqua)}
+#snd .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+#snd .eq i{width:3px;height:4px;background:var(--muted);border-radius:2px}
+#snd[aria-pressed="true"] .eq i{background:var(--aqua);animation:eq 1s ease-in-out infinite}
+#snd[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.25s}
+#snd[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media(max-width:760px){
+  .mods{grid-template-columns:1fr;gap:32px}
+  .preview{position:static}
+  section{padding:80px 0}
+  .hint{display:none}
+  .right a.gh{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <nav>
+    <a class="logo" href="#"><i></i>AQUA</a>
+    <div class="right">
+      <a class="gh" href="https://github.com/Negatyww/aqua-client">GitHub</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <h1 data-i="tagline"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/Negatyww/aqua-client/releases/download/1.20.1/thunderhack-1.7.jar" data-i="btnDl"></a>
+      <a class="btn ghost" href="#install" data-i="btnHow"></a>
+    </div>
+  </div>
+  <p class="hint" data-i="hint"></p>
+</header>
+
+<section id="install">
+  <div class="wrap">
+    <h2 data-i="instH"></h2>
+    <p class="sub" data-i="instSub"></p>
+    <div class="mods">
+      <ol class="steps">
+        <li data-i="s1"></li>
+        <li data-i="s2"></li>
+        <li><span data-i="s3"></span></li>
+        <li data-i="s4"></li>
+        <li data-i="s5"></li>
+      </ol>
+      <aside class="preview">
+        <h3 data-i="compat"></h3>
+        <div class="hud">
+          <div><span>Minecraft</span><span>1.20.1</span></div>
+          <div><span data-i="cLoader"></span><span>Fabric</span></div>
+          <div><span data-i="cLang"></span><span>Java</span></div>
+          <div><span data-i="cStatus"></span><span data-i="vReleased"></span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i="aboutH"></h2>
+    <p class="sub" data-i="aboutSub"></p>
+    <div class="stats">
+      <div><strong>1.20.1</strong><span data-i="st1"></span></div>
+      <div><strong>Fabric</strong><span data-i="st2"></span></div>
+      <div><strong>Java</strong><span data-i="st3"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <div class="wrap">
+    <div>
+      <h2 data-i="dlH"></h2>
+      <p class="sub" data-i="dlSub"></p>
+    </div>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/Negatyww/aqua-client/releases/download/1.20.1/thunderhack-1.7.jar" data-i="btnDl"></a>
+      <a class="btn ghost" href="https://github.com/Negatyww/aqua-client" data-i="btnSrc"></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="note" data-i="disc"></p>
+    <a href="https://github.com/Negatyww/aqua-client">github.com/Negatyww/aqua-client</a>
+  </div>
+</footer>
+
+<button type="button" id="snd" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i="snd"></span></button>
+
+<script>
+const LINK="https://github.com/Negatyww/aqua-client/releases/download/1.20.1/thunderhack-1.7.jar";
+const T={
+en:{
+  title:"AQUA – Minecraft client",
+  tagline:"A new wave is coming.",
+  lead:"AQUA is a Minecraft client based on ThunderHack Recode, ported to Minecraft 1.20.1 on Fabric. The public release is out now.",
+  snd:"Music", btnDl:"Download AQUA", btnHow:"How to install", btnSrc:"Source code",
+  hint:"Move your mouse over the water",
+  instH:"Five steps to play.",
+  instSub:"AQUA runs on Fabric, so just drop the file into your mods folder.",
+  s1:"Install Minecraft 1.20.1.", s2:"Install Fabric Loader.",
+  s3:`Download the AQUA build from <a href="${LINK}">this link</a>.`,
+  s4:"Place the file in your <code>mods</code> folder.",
+  s5:"Launch Minecraft with the Fabric profile.",
+  compat:"Compatibility", cLoader:"Mod loader", cLang:"Language", cStatus:"Status", vReleased:"Released",
+  aboutH:"Old code, new version.",
+  aboutSub:"AQUA brings the ThunderHack Recode codebase to a different Minecraft version, with compatibility changes and ongoing development. The source code is on GitHub.",
+  st1:"Minecraft version", st2:"mod loader", st3:"project language",
+  dlH:"Jump into the water.",
+  dlSub:"Public release, a ready-to-use file for your mods folder.",
+  disc:"AQUA is an independent community project based on ThunderHack Recode. It is not affiliated with, endorsed by, or associated with Mojang Studios, Microsoft, or the original ThunderHack developers. Minecraft is a trademark of Mojang Studios."
+},
+ru:{
+  title:"AQUA – клиент для Minecraft",
+  tagline:"Новая волна уже близко.",
+  lead:"AQUA — клиент для Minecraft на основе ThunderHack Recode, портированный на Minecraft 1.20.1 для Fabric. Публичный релиз уже доступен.",
+  snd:"Музыка", btnDl:"Скачать AQUA", btnHow:"Как установить", btnSrc:"Исходный код",
+  hint:"Проведите мышью по воде",
+  instH:"Пять шагов до игры.",
+  instSub:"AQUA работает на Fabric, поэтому достаточно положить файл в папку mods.",
+  s1:"Установите Minecraft 1.20.1.", s2:"Установите Fabric Loader.",
+  s3:`Скачайте сборку AQUA по <a href="${LINK}">этой ссылке</a>.`,
+  s4:"Поместите файл в папку <code>mods</code>.",
+  s5:"Запустите Minecraft с профилем Fabric.",
+  compat:"Совместимость", cLoader:"Загрузчик модов", cLang:"Язык", cStatus:"Статус", vReleased:"Выпущен",
+  aboutH:"Старый код, новая версия.",
+  aboutSub:"AQUA переносит код ThunderHack Recode на другую версию Minecraft с изменениями для совместимости. Проект продолжает развиваться, исходный код лежит на GitHub.",
+  st1:"версия Minecraft", st2:"загрузчик модов", st3:"язык проекта",
+  dlH:"Ныряйте в воду.",
+  dlSub:"Публичный релиз, готовый файл для папки mods.",
+  disc:"AQUA — независимый проект сообщества на основе ThunderHack Recode. Он никак не связан с Mojang Studios, Microsoft и разработчиками оригинального ThunderHack и не одобрен ими. Minecraft — товарный знак Mojang Studios."
+},
+pl:{
+  title:"AQUA – klient Minecrafta",
+  tagline:"Nadchodzi nowa fala.",
+  lead:"AQUA to klient Minecrafta oparty na ThunderHack Recode, przeniesiony na wersję 1.20.1 i Fabric. Publiczne wydanie jest już dostępne.",
+  snd:"Muzyka", btnDl:"Pobierz AQUA", btnHow:"Jak zainstalować", btnSrc:"Kod źródłowy",
+  hint:"Poruszaj myszką po wodzie",
+  instH:"Pięć kroków do gry.",
+  instSub:"AQUA działa na Fabric, więc wystarczy wrzucić plik do folderu mods.",
+  s1:"Zainstaluj Minecrafta 1.20.1.", s2:"Zainstaluj Fabric Loader.",
+  s3:`Pobierz build AQUA z <a href="${LINK}">tego linku</a>.`,
+  s4:"Wrzuć plik do folderu <code>mods</code>.",
+  s5:"Uruchom Minecrafta z profilem Fabric.",
+  compat:"Zgodność", cLoader:"Loader", cLang:"Język", cStatus:"Status", vReleased:"Wydany",
+  aboutH:"Stary kod, nowa wersja.",
+  aboutSub:"AQUA przenosi kod ThunderHack Recode na inną wersję Minecrafta, ze zmianami zapewniającymi zgodność. Projekt jest dalej rozwijany, a kod źródłowy leży na GitHubie.",
+  st1:"wersja Minecrafta", st2:"loader modów", st3:"język projektu",
+  dlH:"Wskakuj do wody.",
+  dlSub:"Publiczne wydanie, plik gotowy do wrzucenia do folderu mods.",
+  disc:"AQUA to niezależny projekt społeczności oparty na ThunderHack Recode. Nie jest powiązany z Mojang Studios, Microsoftem ani twórcami ThunderHack i nie jest przez nich wspierany. Minecraft jest znakiem towarowym Mojang Studios."
+}};
+
+function setLang(l){
+  const d=T[l]||T.en;
+  document.documentElement.lang=l;
+  document.title=d.title;
+  document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=d[e.dataset.i]});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  try{localStorage.setItem("aqua-lang",l)}catch(e){}
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let start="en";
+try{const s=localStorage.getItem("aqua-lang");if(s&&T[s])start=s}catch(e){}
+setLang(start);
+
+/* background music: music.mp3 */
+const bgm=new Audio("music.mp3");bgm.loop=true;bgm.volume=.35;
+const snd=document.getElementById("snd");
+let muted=false;
+try{muted=localStorage.getItem("aqua-muted")==="1"}catch(e){}
+function syncSnd(){snd.setAttribute("aria-pressed",!bgm.paused)}
+function tryPlay(){if(muted)return;bgm.play().then(syncSnd).catch(()=>{})}
+bgm.addEventListener("error",()=>{snd.hidden=true});
+bgm.addEventListener("play",syncSnd);bgm.addEventListener("pause",syncSnd);
+snd.addEventListener("click",()=>{
+  if(bgm.paused){muted=false;bgm.play().catch(()=>{})}else{muted=true;bgm.pause()}
+  try{localStorage.setItem("aqua-muted",muted?"1":"0")}catch(e){}
+});
+tryPlay();
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,function go(e){
+  if(e.target.closest&&e.target.closest("#snd"))return;
+  tryPlay();removeEventListener(ev,go);
+}));
+
+/* water */
+const c=document.getElementById("water"),x=c.getContext("2d");
+let W,H,rings=[],last=0,dpr=Math.min(devicePixelRatio||1,2);
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener("resize",size);size();
+function add(px,py,s=1){rings.push({x:px,y:py,r:2,a:.7*s})}
+function pos(e){const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+c.parentElement.addEventListener("pointermove",e=>{const t=performance.now();if(t-last<70)return;last=t;const[p,q]=pos(e);add(p,q,.8)});
+c.parentElement.addEventListener("pointerdown",e=>{const[p,q]=pos(e);add(p,q,1.2);setTimeout(()=>add(p,q,.8),120)});
+function frame(t){
+  x.clearRect(0,0,W,H);
+  for(let k=0;k<5;k++){
+    x.beginPath();
+    for(let px=0;px<=W;px+=12){
+      const py=H*(.55+k*.09)+Math.sin(px*.008+t*.0006*(k+1)+k)*16;
+      px?x.lineTo(px,py):x.moveTo(px,py);
+    }
+    x.strokeStyle=`rgba(62,230,208,${.05+k*.015})`;x.lineWidth=1.5;x.stroke();
+  }
+  rings=rings.filter(o=>o.a>.01);
+  rings.forEach(o=>{
+    o.r+=1.8;o.a*=.965;
+    x.beginPath();x.arc(o.x,o.y,o.r,0,7);
+    x.strokeStyle=`rgba(62,230,208,${o.a})`;x.lineWidth=1.5;x.stroke();
+    x.beginPath();x.arc(o.x,o.y,o.r*.62,0,7);
+    x.strokeStyle=`rgba(232,251,248,${o.a*.4})`;x.stroke();
+  });
+  if(!still)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(!still){setInterval(()=>add(Math.random()*W,H*(.3+Math.random()*.5),.5),2200)}
+</script>
+</body>
+</html>
