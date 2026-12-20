@@ -46,7 +46,7 @@ public class AutoCrystalInfo extends HudElement {
         float offset = 0;
 
         for (Integer speed : speeds) {
-            bufferBuilder.vertex(getPosX() + 2 + offset, getPosY() + 80 - (55f * ((float) speed / (float) max)), 0f).color(c2.getRGB());
+            bufferBuilder.vertex(getPosX() + 2 + offset, getPosY() + 80 - (55f * ((float) speed / (float) max)), 0f).color(c2.getRGB()).next();
             offset += 4.8f;
         }
 
@@ -58,8 +58,8 @@ public class AutoCrystalInfo extends HudElement {
         offset = 0;
 
         for (Integer speed : speeds) {
-            bufferBuilder2.vertex(getPosX() + 2 + offset, getPosY() + 80 - (55f * ((float) speed / (float) max)), 0f).color(Render2DEngine.applyOpacity(c2.getRGB(), 0.3f));
-            bufferBuilder2.vertex(getPosX() + 2 + offset, getPosY() + 80, 0f).color(Render2DEngine.applyOpacity(c2.darker().darker().getRGB(), 0f));
+            bufferBuilder2.vertex(getPosX() + 2 + offset, getPosY() + 80 - (55f * ((float) speed / (float) max)), 0f).color(Render2DEngine.applyOpacity(c2.getRGB(), 0.3f)).next();
+            bufferBuilder2.vertex(getPosX() + 2 + offset, getPosY() + 80, 0f).color(Render2DEngine.applyOpacity(c2.darker().darker().getRGB(), 0f)).next();
             offset += 4.8f;
         }
 

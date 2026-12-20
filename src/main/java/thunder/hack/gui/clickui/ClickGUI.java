@@ -29,7 +29,6 @@ public class ClickGUI extends Screen {
     public static boolean anyHovered;
 
     private boolean firstOpen;
-    private int debugFrames = 0;
     private float scrollY, closeAnimation, prevYaw, prevPitch, closeDirectionX, closeDirectionY;
     public static boolean close = false, imageDirection;
 
@@ -66,7 +65,6 @@ public class ClickGUI extends Screen {
 
     @Override
     protected void init() {
-        debugFrames = 0;
         if (firstOpen) {
             float offset = 0;
             int windowHeight = 18;
@@ -142,10 +140,6 @@ public class ClickGUI extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        if (debugFrames < 2) {
-            debugFrames++;
-            com.mojang.logging.LogUtils.getLogger().info("[AQUA-DEBUG] ClickGUI.render windows={} matrix={}", windows.size(), context.getMatrices().peek().getPositionMatrix());
-        }
         anyHovered = false;
 
         ClickGui.Image image = ModuleManager.clickGui.image.getValue();

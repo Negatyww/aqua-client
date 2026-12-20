@@ -71,16 +71,16 @@ public class ItemSelectWindow extends WindowBase {
         int tabColor2 = allTab ? Color.GRAY.getRGB() : new Color(0xBDBDBD).getRGB();
         BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
         bufferBuilder.begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
-        bufferBuilder.vertex(getX() + 1.5f, getY() + 29, 0f).color(Color.DARK_GRAY.getRGB());
-        bufferBuilder.vertex(getX() + 8, getY() + 29, 0f).color(tabColor1);
-        bufferBuilder.vertex(getX() + 8, getY() + 19, 0f).color(tabColor1);
-        bufferBuilder.vertex(getX() + 48, getY() + 19, 0f).color(tabColor1);
-        bufferBuilder.vertex(getX() + 54, getY() + 29, 0f).color(tabColor1);
-        bufferBuilder.vertex(getX() + 52, getY() + 25, 0f).color(tabColor2);
-        bufferBuilder.vertex(getX() + 52, getY() + 19, 0f).color(tabColor2);
-        bufferBuilder.vertex(getX() + 92, getY() + 19, 0f).color(tabColor2);
-        bufferBuilder.vertex(getX() + 100, getY() + 29, 0f).color(Color.GRAY.getRGB());
-        bufferBuilder.vertex(getX() + getWidth() - 1, getY() + 29, 0f).color(Color.DARK_GRAY.getRGB());
+        bufferBuilder.vertex(getX() + 1.5f, getY() + 29, 0f).color(Color.DARK_GRAY.getRGB()).next();
+        bufferBuilder.vertex(getX() + 8, getY() + 29, 0f).color(tabColor1).next();
+        bufferBuilder.vertex(getX() + 8, getY() + 19, 0f).color(tabColor1).next();
+        bufferBuilder.vertex(getX() + 48, getY() + 19, 0f).color(tabColor1).next();
+        bufferBuilder.vertex(getX() + 54, getY() + 29, 0f).color(tabColor1).next();
+        bufferBuilder.vertex(getX() + 52, getY() + 25, 0f).color(tabColor2).next();
+        bufferBuilder.vertex(getX() + 52, getY() + 19, 0f).color(tabColor2).next();
+        bufferBuilder.vertex(getX() + 92, getY() + 19, 0f).color(tabColor2).next();
+        bufferBuilder.vertex(getX() + 100, getY() + 29, 0f).color(Color.GRAY.getRGB()).next();
+        bufferBuilder.vertex(getX() + getWidth() - 1, getY() + 29, 0f).color(Color.DARK_GRAY.getRGB()).next();
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
 
         FontRenderers.sf_medium_mini.drawString(context.getMatrices(), "All", getX() + 25, getY() + 25, tabColor1);

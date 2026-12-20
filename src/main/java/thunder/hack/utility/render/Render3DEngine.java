@@ -150,35 +150,35 @@ public class Render3DEngine {
         float maxY = (float) (box.maxY - mc.getEntityRenderDispatcher().camera.getPos().getY());
         float maxZ = (float) (box.maxZ - mc.getEntityRenderDispatcher().camera.getPos().getZ());
 
-        bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, minY, maxZ).color(c.getRGB());
+        bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, minY, maxZ).color(c.getRGB()).next();
 
-        bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, maxY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, maxY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB());
+        bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, maxY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, maxY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB()).next();
 
-        bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, maxY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, maxY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB());
+        bufferBuilder.vertex(m, maxX, minY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, maxY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, maxY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB()).next();
 
-        bufferBuilder.vertex(m, minX, minY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, maxY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, maxY, maxZ).color(c.getRGB());
+        bufferBuilder.vertex(m, minX, minY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, minY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, maxY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, maxY, maxZ).color(c.getRGB()).next();
 
-        bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, minY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, maxY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, maxY, minZ).color(c.getRGB());
+        bufferBuilder.vertex(m, minX, minY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, minY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, maxY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, maxY, minZ).color(c.getRGB()).next();
 
-        bufferBuilder.vertex(m, minX, maxY, minZ).color(c.getRGB());
-        bufferBuilder.vertex(m, minX, maxY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, maxY, maxZ).color(c.getRGB());
-        bufferBuilder.vertex(m, maxX, maxY, minZ).color(c.getRGB());
+        bufferBuilder.vertex(m, minX, maxY, minZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, minX, maxY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, maxY, maxZ).color(c.getRGB()).next();
+        bufferBuilder.vertex(m, maxX, maxY, minZ).color(c.getRGB()).next();
     }
 
     public static @NotNull Box interpolateBox(@NotNull Box from, @NotNull Box to, float delta) {
@@ -205,44 +205,44 @@ public class Render3DEngine {
         float maxZ = (float) (box.maxZ - mc.getEntityRenderDispatcher().camera.getPos().getZ());
 
         if (dir == Direction.DOWN) {
-            buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, minY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, minY, maxZ).color(c.getRGB());
+            buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, minY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, minY, maxZ).color(c.getRGB()).next();
         }
 
         if (dir == Direction.NORTH) {
-            buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, maxY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, maxY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB());
+            buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, maxY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, maxY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB()).next();
         }
 
         if (dir == Direction.EAST) {
-            buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, maxY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, maxY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, minY, maxZ).color(c.getRGB());
+            buffer.vertex(matrix, maxX, minY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, maxY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, maxY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, minY, maxZ).color(c.getRGB()).next();
         }
         if (dir == Direction.SOUTH) {
-            buffer.vertex(matrix, minX, minY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, minY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, maxY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, maxY, maxZ).color(c.getRGB());
+            buffer.vertex(matrix, minX, minY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, minY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, maxY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, maxY, maxZ).color(c.getRGB()).next();
         }
 
         if (dir == Direction.WEST) {
-            buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, minY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, maxY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, maxY, minZ).color(c.getRGB());
+            buffer.vertex(matrix, minX, minY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, minY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, maxY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, maxY, minZ).color(c.getRGB()).next();
         }
 
         if (dir == Direction.UP) {
-            buffer.vertex(matrix, minX, maxY, minZ).color(c.getRGB());
-            buffer.vertex(matrix, minX, maxY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, maxY, maxZ).color(c.getRGB());
-            buffer.vertex(matrix, maxX, maxY, minZ).color(c.getRGB());
+            buffer.vertex(matrix, minX, maxY, minZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, minX, maxY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, maxY, maxZ).color(c.getRGB()).next();
+            buffer.vertex(matrix, maxX, maxY, minZ).color(c.getRGB()).next();
         }
     }
 
@@ -305,30 +305,30 @@ public class Render3DEngine {
         if (ModuleManager.holeESP.culling.getValue())
             RenderSystem.enableCull();
 
-        buffer.vertex(posMatrix, minX, minY, minZ).color(c.getRGB());
-        buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, maxX, minY, minZ).color(c.getRGB());
+        buffer.vertex(posMatrix, minX, minY, minZ).color(c.getRGB()).next();
+        buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, minY, minZ).color(c.getRGB()).next();
 
-        buffer.vertex(posMatrix, maxX, minY, minZ).color(c.getRGB());
-        buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, maxX, maxY, maxZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, maxX, minY, maxZ).color(c.getRGB());
+        buffer.vertex(posMatrix, maxX, minY, minZ).color(c.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, maxY, maxZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, minY, maxZ).color(c.getRGB()).next();
 
-        buffer.vertex(posMatrix, minX, minY, maxZ).color(c.getRGB());
-        buffer.vertex(posMatrix, maxX, minY, maxZ).color(c.getRGB());
-        buffer.vertex(posMatrix, maxX, maxY, maxZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, minX, maxY, maxZ).color(c1.getRGB());
+        buffer.vertex(posMatrix, minX, minY, maxZ).color(c.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, minY, maxZ).color(c.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, maxY, maxZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, minX, maxY, maxZ).color(c1.getRGB()).next();
 
-        buffer.vertex(posMatrix, minX, minY, minZ).color(c.getRGB());
-        buffer.vertex(posMatrix, minX, minY, maxZ).color(c.getRGB());
-        buffer.vertex(posMatrix, minX, maxY, maxZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB());
+        buffer.vertex(posMatrix, minX, minY, minZ).color(c.getRGB()).next();
+        buffer.vertex(posMatrix, minX, minY, maxZ).color(c.getRGB()).next();
+        buffer.vertex(posMatrix, minX, maxY, maxZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB()).next();
 
-        buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, minX, maxY, maxZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, maxX, maxY, maxZ).color(c1.getRGB());
-        buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB());
+        buffer.vertex(posMatrix, minX, maxY, minZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, minX, maxY, maxZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, maxY, maxZ).color(c1.getRGB()).next();
+        buffer.vertex(posMatrix, maxX, maxY, minZ).color(c1.getRGB()).next();
 
         if (ModuleManager.holeESP.culling.getValue())
             RenderSystem.disableCull();
@@ -461,8 +461,8 @@ public class Render3DEngine {
         Matrix4f model = matrices.peek().getPositionMatrix();
         MatrixStack.Entry entry = matrices.peek();
         Vector3f normalVec = getNormal(x1, y1, z1, x2, y2, z2);
-        buffer.vertex(model, x1, y1, z1).color(lineColor.getRed(), lineColor.getGreen(), lineColor.getBlue(), lineColor.getAlpha()).normal(entry.getNormalMatrix(), normalVec.x(), normalVec.y(), normalVec.z());
-        buffer.vertex(model, x2, y2, z2).color(lineColor.getRed(), lineColor.getGreen(), lineColor.getBlue(), lineColor.getAlpha()).normal(entry.getNormalMatrix(), normalVec.x(), normalVec.y(), normalVec.z());
+        buffer.vertex(model, x1, y1, z1).color(lineColor.getRed(), lineColor.getGreen(), lineColor.getBlue(), lineColor.getAlpha()).normal(entry.getNormalMatrix(), normalVec.x(), normalVec.y(), normalVec.z()).next();
+        buffer.vertex(model, x2, y2, z2).color(lineColor.getRed(), lineColor.getGreen(), lineColor.getBlue(), lineColor.getAlpha()).normal(entry.getNormalMatrix(), normalVec.x(), normalVec.y(), normalVec.z()).next();
     }
 
     public static @NotNull Vector3f getNormal(float x1, float y1, float z1, float x2, float y2, float z2) {
@@ -544,8 +544,8 @@ public class Render3DEngine {
 
         for (int j = 0; j < vecs.size() - 1; ++j) {
             float alpha = 1f - (((float) j + ((System.currentTimeMillis() - ThunderHack.initTime) / 5f)) % 360) / 60f;
-            bufferBuilder.vertex(matrix, (float) vecs.get(j).x, (float) vecs.get(j).y, (float) vecs.get(j).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255)).getRGB());
-            bufferBuilder.vertex(matrix, (float) vecs.get(j + 1).x, (float) vecs.get(j + 1).y + 0.1f, (float) vecs.get(j + 1).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255f)).getRGB());
+            bufferBuilder.vertex(matrix, (float) vecs.get(j).x, (float) vecs.get(j).y, (float) vecs.get(j).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255)).getRGB()).next();
+            bufferBuilder.vertex(matrix, (float) vecs.get(j + 1).x, (float) vecs.get(j + 1).y + 0.1f, (float) vecs.get(j + 1).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255f)).getRGB()).next();
         }
         Render2DEngine.endBuilding(bufferBuilder);
 
@@ -554,8 +554,8 @@ public class Render3DEngine {
         bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         for (int j = 0; j < vecs1.size() - 1; ++j) {
             float alpha = 1f - (((float) j + ((System.currentTimeMillis() - ThunderHack.initTime) / 5f)) % 360) / 60f;
-            bufferBuilder.vertex(matrix, (float) vecs1.get(j).x, (float) vecs1.get(j).y, (float) vecs1.get(j).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255)).getRGB());
-            bufferBuilder.vertex(matrix, (float) vecs1.get(j + 1).x, (float) vecs1.get(j + 1).y + 0.1f, (float) vecs1.get(j + 1).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255f)).getRGB());
+            bufferBuilder.vertex(matrix, (float) vecs1.get(j).x, (float) vecs1.get(j).y, (float) vecs1.get(j).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255)).getRGB()).next();
+            bufferBuilder.vertex(matrix, (float) vecs1.get(j + 1).x, (float) vecs1.get(j + 1).y + 0.1f, (float) vecs1.get(j + 1).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255f)).getRGB()).next();
         }
         Render2DEngine.endBuilding(bufferBuilder);
 
@@ -564,8 +564,8 @@ public class Render3DEngine {
         bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         for (int j = 0; j < vecs2.size() - 1; ++j) {
             float alpha = 1f - (((float) j + ((System.currentTimeMillis() - ThunderHack.initTime) / 5f)) % 360) / 60f;
-            bufferBuilder.vertex(matrix, (float) vecs2.get(j).x, (float) vecs2.get(j).y, (float) vecs2.get(j).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255)).getRGB());
-            bufferBuilder.vertex(matrix, (float) vecs2.get(j + 1).x, (float) vecs2.get(j + 1).y + 0.1f, (float) vecs2.get(j + 1).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255f)).getRGB());
+            bufferBuilder.vertex(matrix, (float) vecs2.get(j).x, (float) vecs2.get(j).y, (float) vecs2.get(j).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255)).getRGB()).next();
+            bufferBuilder.vertex(matrix, (float) vecs2.get(j + 1).x, (float) vecs2.get(j + 1).y + 0.1f, (float) vecs2.get(j + 1).z).color(Render2DEngine.injectAlpha(HudEditor.getColor((int) (j / 20f)), (int) (alpha * 255f)).getRGB()).next();
         }
         Render2DEngine.endBuilding(bufferBuilder);
 
@@ -618,7 +618,7 @@ public class Render3DEngine {
                 x = (float) (Math.cos(theta) * Math.sin(rho));
                 y = (float) (Math.sin(theta) * Math.sin(rho));
                 z = (float) Math.cos(rho);
-                buffer.vertex(matrix.peek().getPositionMatrix(), x * radius, y * radius, z * radius).color(color);
+                buffer.vertex(matrix.peek().getPositionMatrix(), x * radius, y * radius, z * radius).color(color).next();
             }
             Render2DEngine.endBuilding(buffer);
         }
@@ -636,7 +636,7 @@ public class Render3DEngine {
                 x = (float) (Math.cos(theta) * Math.sin(rho));
                 y = (float) (Math.sin(theta) * Math.sin(rho));
                 z = (float) Math.cos(rho);
-                buffer.vertex(matrix.peek().getPositionMatrix(), x * radius, y * radius, z * radius).color(color);
+                buffer.vertex(matrix.peek().getPositionMatrix(), x * radius, y * radius, z * radius).color(color).next();
             }
             BufferRenderer.drawWithGlobalProgram(buffer.end());
         }
@@ -658,7 +658,7 @@ public class Render3DEngine {
             for (int i = 0; i <= slices; ++i) {
                 final float x = (float) Math.cos(i * da);
                 final float z = (float) Math.sin(i * da);
-                buffer.vertex(stack.peek().getPositionMatrix(), x * radius, y, z * radius).color(color);
+                buffer.vertex(stack.peek().getPositionMatrix(), x * radius, y, z * radius).color(color).next();
             }
             y += dz;
         }
@@ -673,8 +673,8 @@ public class Render3DEngine {
             final float x = (float) Math.cos(i * da);
             final float z = (float) Math.sin(i * da);
 
-            buffer.vertex(stack.peek().getPositionMatrix(), x * radius, 0, z * radius).color(color);
-            buffer.vertex(stack.peek().getPositionMatrix(), x * radius, height, z * radius).color(color);
+            buffer.vertex(stack.peek().getPositionMatrix(), x * radius, 0, z * radius).color(color).next();
+            buffer.vertex(stack.peek().getPositionMatrix(), x * radius, height, z * radius).color(color).next();
         }
 
         BufferRenderer.drawWithGlobalProgram(buffer.end());
@@ -697,7 +697,7 @@ public class Render3DEngine {
             if (hudColor)
                 color = HudEditor.getColor(i * colorOffset).getRGB();
 
-            bufferBuilder.vertex(matrix, (float) (radius * Math.cos(i * 6.28 / points)), 0f, (float) (radius * Math.sin(i * 6.28 / points))).color(color);
+            bufferBuilder.vertex(matrix, (float) (radius * Math.cos(i * 6.28 / points)), 0f, (float) (radius * Math.sin(i * 6.28 / points))).color(color).next();
         }
 
         BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
@@ -727,8 +727,8 @@ public class Render3DEngine {
         for (int i = 0; i <= 30; i++) {
             cos = (float) (x + Math.cos(i * 6.28 / 30) * target.getWidth() * 0.8);
             sin = (float) (z + Math.sin(i * 6.28 / 30) * target.getWidth() * 0.8);
-            bufferBuilder.vertex(stack.peek().getPositionMatrix(), cos, (float) nextY, sin).color(Render2DEngine.injectAlpha(HudEditor.getColor(i), 170).getRGB());
-            bufferBuilder.vertex(stack.peek().getPositionMatrix(), cos, (float) y, sin).color(Render2DEngine.injectAlpha(HudEditor.getColor(i), 0).getRGB());
+            bufferBuilder.vertex(stack.peek().getPositionMatrix(), cos, (float) nextY, sin).color(Render2DEngine.injectAlpha(HudEditor.getColor(i), 170).getRGB()).next();
+            bufferBuilder.vertex(stack.peek().getPositionMatrix(), cos, (float) y, sin).color(Render2DEngine.injectAlpha(HudEditor.getColor(i), 0).getRGB()).next();
         }
         Render2DEngine.endBuilding(bufferBuilder);
         RenderSystem.enableCull();
@@ -776,10 +776,10 @@ public class Render3DEngine {
                 Matrix4f matrix = matrices.peek().getPositionMatrix();
                 int color = Render2DEngine.applyOpacity(HudEditor.getColor((int) (180 * offset)), offset).getRGB();
                 float scale = Math.max(0.24f * (offset), 0.2f);
-                buffer.vertex(matrix, -scale, scale, 0).texture(0f, 1f).color(color);
-                buffer.vertex(matrix, scale, scale, 0).texture(1f, 1f).color(color);
-                buffer.vertex(matrix, scale, -scale, 0).texture(1f, 0).color(color);
-                buffer.vertex(matrix, -scale, -scale, 0).texture(0, 0).color(color);
+                buffer.vertex(matrix, -scale, scale, 0).texture(0f, 1f).color(color).next();
+                buffer.vertex(matrix, scale, scale, 0).texture(1f, 1f).color(color).next();
+                buffer.vertex(matrix, scale, -scale, 0).texture(1f, 0).color(color).next();
+                buffer.vertex(matrix, -scale, -scale, 0).texture(0, 0).color(color).next();
             }
         }
 

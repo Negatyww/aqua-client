@@ -21,10 +21,10 @@ public class ClickGui extends Module {
     public final Setting<Boolean> tips = new Setting<>("Tips", true);
     public final Setting<Boolean> pauseBaritone = new Setting<>("PauseBaritone", false);
     public final Setting<Image> image = new Setting<>("Image", Image.None);
-    public final Setting<Integer> moduleWidth = new Setting<>("ModuleWidth", 100, 50, 200);
-    public final Setting<Integer> moduleHeight = new Setting<>("ModuleHeight", 14, 8, 25);
-    public final Setting<Integer> settingFontScale = new Setting<>("SettingFontScale", 12, 6, 24);
-    public final Setting<Integer> modulesFontScale = new Setting<>("ModulesFontScale", 14, 6, 24);
+    public final Setting<Integer> moduleWidth = new Setting<>("ModuleWidth", 80, 50, 200);
+    public final Setting<Integer> moduleHeight = new Setting<>("ModuleHeight", 12, 8, 25);
+    public final Setting<Integer> settingFontScale = new Setting<>("SettingFontScale", 10, 6, 24);
+    public final Setting<Integer> modulesFontScale = new Setting<>("ModulesFontScale", 10, 6, 24);
     public static final Setting<BooleanSettingGroup> gear = new Setting<>("Gear", new BooleanSettingGroup(true));
     public final Setting<Integer> gearScale = new Setting<>("GearScale", 60, 6, 300).addToGroup(gear);
     public static Setting<Float> gearDuration = new Setting<>("GearDuration", 0.5f, 0.1f, 2f).addToGroup(gear);

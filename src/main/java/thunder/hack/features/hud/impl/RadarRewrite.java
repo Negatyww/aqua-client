@@ -138,8 +138,8 @@ public class RadarRewrite extends HudElement {
             cos = (float) Math.cos(i * Math.PI / 180);
             sin = (float) Math.sin(i * Math.PI / 180);
 
-            bufferBuilder.vertex((x + cos * (radius / ry)), (y + sin * (radius / rx)), 0f).color(color.getRGB());
-            bufferBuilder.vertex((x + cos * ((radius - width) / ry)), (y + sin * ((radius - width) / rx)), 0f).color(color.getRGB());
+            bufferBuilder.vertex((x + cos * (radius / ry)), (y + sin * (radius / rx)), 0f).color(color.getRGB()).next();
+            bufferBuilder.vertex((x + cos * ((radius - width) / ry)), (y + sin * ((radius - width) / rx)), 0f).color(color.getRGB()).next();
         }
 
         Render2DEngine.endBuilding(bufferBuilder);

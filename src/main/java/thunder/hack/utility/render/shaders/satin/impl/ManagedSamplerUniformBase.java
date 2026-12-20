@@ -64,11 +64,7 @@ public abstract class ManagedSamplerUniformBase extends ManagedUniformBase imple
 
     @Override
     public boolean findUniformTarget(ShaderProgram shader) {
-        boolean found = findUniformTarget1(((SamplerAccess) shader));
-        if (!found) {
-            LogUtils.getLogger().warn("[AQUA-DEBUG] sampler {} not found in shader {}", this.name, shader.getName());
-        }
-        return found;
+        return findUniformTarget1(((SamplerAccess) shader));
     }
 
     private boolean findUniformTarget1(SamplerAccess access) {
