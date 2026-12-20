@@ -1,12 +1,13 @@
  <div align="center">
 
-<img src="assets/logo.png" width="120" alt="AQUA Logo">
-
 # AQUA
 
 **A new wave is coming.**
 
 A Minecraft client project based on ThunderHack Recode.
+
+<img width="1150" height="755" alt="image" src="https://github.com/user-attachments/assets/025850b7-f3e6-45b2-b151-ee3b6fd41103" />
+
 
 [![Status](https://img.shields.io/badge/STATUS-WIP-orange?style=flat-square)](https://github.com/Negatyww/aqua-client)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-3C8527?style=flat-square)](https://minecraft.net)
