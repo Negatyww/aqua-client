@@ -4,16 +4,16 @@
 
 **A new wave is coming.**
 
-A Minecraft client project based on ThunderHack Recode.
+*A Minecraft client based on ThunderHack Recode.*
 
-<img width="1150" height="755" alt="image" src="https://github.com/user-attachments/assets/025850b7-f3e6-45b2-b151-ee3b6fd41103" />
+<img width="1150" alt="AQUA Preview" src="https://github.com/user-attachments/assets/025850b7-f3e6-45b2-b151-ee3b6fd41103" />
 
-
-[![Status](https://img.shields.io/badge/STATUS-WIP-orange?style=flat-square)](https://github.com/Negatyww/aqua-client)
+[![Status](https://img.shields.io/badge/STATUS-RELEASED-00b894?style=flat-square)](https://github.com/Negatyww/aqua-client)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-3C8527?style=flat-square)](https://minecraft.net)
-[![Platform](https://img.shields.io/badge/Platform-Fabric-blue?style=flat-square)](https://fabricmc.net)
+[![Fabric](https://img.shields.io/badge/Loader-Fabric-blue?style=flat-square)](https://fabricmc.net)
+[![Language](https://img.shields.io/badge/Language-Java-orange?style=flat-square)](https://www.java.com/)
 
-**COMING SOON**
+**PUBLIC RELEASE**
 
 </div>
 
@@ -21,23 +21,11 @@ A Minecraft client project based on ThunderHack Recode.
 
 ## About
 
-AQUA is an upcoming Minecraft client project based on ThunderHack Recode, currently being ported and developed for Minecraft 1.20.1.
+**AQUA** is a Minecraft client based on ThunderHack Recode, ported to Minecraft 1.20.1.
 
-The project is still a work in progress. Features, visuals and compatibility are subject to change during development.
+Built for Fabric, AQUA brings the original codebase to a different Minecraft version, with compatibility changes and ongoing development.
 
-## Development
-
-<details>
-<summary>Current project status</summary>
-
-- [x] Project setup
-- [ ] Minecraft 1.20.1 port
-- [ ] Module compatibility
-- [ ] GUI integration
-- [ ] Testing and optimization
-- [ ] Initial release
-
-</details>
+The project is publicly available and playable.
 
 ## Compatibility
 
@@ -45,22 +33,35 @@ The project is still a work in progress. Features, visuals and compatibility are
 |:--|:--|
 | Minecraft | 1.20.1 |
 | Mod Loader | Fabric |
-| Status | WIP |
+| Language | Java |
+| Status | Released |
 
-## Releases
+## Installation
 
-**No public builds available yet.**
+1. Install Minecraft 1.20.1.
+2. Install Fabric Loader.
+3. Download the AQUA build.
+4. Place the mod file in your `mods` folder.
+5. Launch Minecraft using the Fabric profile.
 
-The first release will be announced here when development reaches a stable state.
+## Repository
+
+Source code: [Negatyww/aqua-client](https://github.com/Negatyww/aqua-client)
 
 ## Disclaimer
 
-AQUA is an independent community project. It is not affiliated with, endorsed by, or associated with Mojang Studios, Microsoft, or the original ThunderHack developers.
+AQUA is an independent community project based on ThunderHack Recode.
+
+It is not affiliated with, endorsed by, or associated with Mojang Studios, Microsoft, or the original ThunderHack developers.
+
+Minecraft is a trademark of Mojang Studios.
 
 ---
 
 <div align="center">
 
-**AQUA — COMING SOON**
+**AQUA**
+
+*A new wave is coming.*
 
 </div>
