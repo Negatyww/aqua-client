@@ -40,7 +40,7 @@ The project is publicly available and playable.
 
 1. Install Minecraft 1.20.1.
 2. Install Fabric Loader.
-3. Download the AQUA build.
+3. Download the AQUA build [here](https://github.com/Negatyww/aqua-client/releases/download/1.20.1/thunderhack-1.7.jar).
 4. Place the mod file in your `mods` folder.
 5. Launch Minecraft using the Fabric profile.
 
