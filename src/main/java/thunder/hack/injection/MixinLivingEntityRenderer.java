@@ -152,7 +152,7 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
         postRender(livingEntity);
     }
 
-    @ModifyArgs(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;III)V"))
+    @ModifyArgs(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;IIFFFF)V"))
     private void renderHook(Args args) {
         if (Module.fullNullCheck()) return;
 
@@ -164,7 +164,12 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
         if (lastEntity != mc.player && lastEntity instanceof PlayerEntity pl && pl.isInvisible() && ModuleManager.serverHelper.isEnabled() && ModuleManager.serverHelper.trueSight.getValue())
             alpha = 0.3f;
 
-        if (alpha != -1)
-            args.set(4, Render2DEngine.applyOpacity(0x26FFFFFF, alpha));
+        if (alpha != -1) {
+            int color = Render2DEngine.applyOpacity(0x26FFFFFF, alpha);
+            args.set(4, (float) (color >> 16 & 255) / 255.0F);
+            args.set(5, (float) (color >> 8 & 255) / 255.0F);
+            args.set(6, (float) (color & 255) / 255.0F);
+            args.set(7, (float) (color >> 24 & 255) / 255.0F);
+        }
     }
 }

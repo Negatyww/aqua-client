@@ -112,12 +112,7 @@ public abstract class MixinScreen {
 
     @Inject(method = "renderBackground(Lnet/minecraft/client/gui/DrawContext;)V", at = @At("HEAD"), cancellable = true)
     public void onRenderBackground(DrawContext context, CallbackInfo ci) {
-        if (mc.world == null) {
-            if (ClientSettings.customPanorama.getValue()) {
-                ci.cancel();
-                Render2DEngine.drawMainMenuShader(context.getMatrices(), 0, 0, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
-            }
-        } else if (ModuleManager.noRender.isEnabled() && ModuleManager.noRender.disableGuiBackGround.getValue()) {
+        if (mc.world != null && ModuleManager.noRender.isEnabled() && ModuleManager.noRender.disableGuiBackGround.getValue()) {
             ci.cancel();
         }
     }

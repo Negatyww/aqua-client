@@ -54,7 +54,7 @@ public class MixinEntityLiving implements IEntityLiving {
     }
 
     @Inject(method = {"updateTrackedPositionAndAngles"}, at = {@At("HEAD")})
-    private void updateTrackedPositionAndAnglesHook(double x, double y, double z, float yaw, float pitch, int interpolationSteps, CallbackInfo ci) {
+    private void updateTrackedPositionAndAnglesHook(double x, double y, double z, float yaw, float pitch, int interpolationSteps, boolean interpolate, CallbackInfo ci) {
         if (Module.fullNullCheck()) return;
         prevServerX = serverX;
         prevServerY = serverY;

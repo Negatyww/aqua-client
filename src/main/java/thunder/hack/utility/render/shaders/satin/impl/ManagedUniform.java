@@ -26,6 +26,7 @@ import thunder.hack.utility.render.shaders.satin.api.managed.uniform.Uniform3i;
 import thunder.hack.utility.render.shaders.satin.api.managed.uniform.Uniform4f;
 import thunder.hack.utility.render.shaders.satin.api.managed.uniform.Uniform4i;
 import thunder.hack.utility.render.shaders.satin.api.managed.uniform.UniformMat4;
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.gl.GlUniform;
 import net.minecraft.client.gl.PostEffectPass;
 import net.minecraft.client.gl.ShaderProgram;
@@ -89,6 +90,7 @@ public final class ManagedUniform extends ManagedUniformBase implements
             return true;
         } else {
             this.targets = NO_TARGETS;
+            LogUtils.getLogger().warn("[AQUA-DEBUG] uniform {} not found in shader {}", this.name, shader.getName());
             return false;
         }
     }

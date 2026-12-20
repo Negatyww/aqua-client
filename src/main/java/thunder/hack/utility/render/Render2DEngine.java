@@ -33,7 +33,6 @@ public class Render2DEngine {
     public static TextureColorProgram TEXTURE_COLOR_PROGRAM;
     public static HudShader HUD_SHADER;
     public static RectangleShader RECTANGLE_SHADER;
-    public static MainMenuProgram MAIN_MENU_PROGRAM;
     public static ArcShader ARC_PROGRAM;
     public static BlurProgram BLUR_PROGRAM;
     public static HashMap<Integer, BlurredShadow> shadowCache = new HashMap<>();
@@ -135,6 +134,8 @@ public class Render2DEngine {
         endRender();
     }
 
+    private static int debugDraws2 = 0;
+
     public static void drawRect(MatrixStack matrices, float x, float y, float width, float height, Color c) {
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         setupRender();
@@ -145,7 +146,21 @@ public class Render2DEngine {
         buffer.vertex(matrix, x + width, y + height, 0.0F).color(c.getRGB());
         buffer.vertex(matrix, x + width, y, 0.0F).color(c.getRGB());
         buffer.vertex(matrix, x, y, 0.0F).color(c.getRGB());
-        BufferRenderer.drawWithGlobalProgram(buffer.end());
+        if (debugDraws2 < 5) {
+            com.mojang.logging.LogUtils.getLogger().info("[AQUA-DEBUG] after vertices: batchEmpty={} building={} sameBuffer={}",
+                    buffer.isBatchEmpty(), buffer.isBuilding(), buffer == Tessellator.getInstance().getBuffer());
+        }
+        BufferBuilder.BuiltBuffer built = buffer.end();
+        if (debugDraws2 < 5) {
+            debugDraws2++;
+            com.mojang.logging.LogUtils.getLogger().info("[AQUA-DEBUG] rect end: empty={} params={} proj={} mv={} shader={} err={}",
+                    built.isEmpty(), built.getParameters(), RenderSystem.getProjectionMatrix(), RenderSystem.getModelViewMatrix(),
+                    RenderSystem.getShader() == null ? "null" : RenderSystem.getShader().getName(), org.lwjgl.opengl.GL11.glGetError());
+        }
+        BufferRenderer.drawWithGlobalProgram(built);
+        if (debugDraws2 <= 5) {
+            com.mojang.logging.LogUtils.getLogger().info("[AQUA-DEBUG] after rect draw err={}", org.lwjgl.opengl.GL11.glGetError());
+        }
         endRender();
     }
 
@@ -448,6 +463,9 @@ public class Render2DEngine {
     }
 
     public static void setupRender() {
+        // 1.20.1: vanilla GUI content is batched in the Immediate provider and flushed at the end of
+        // the frame; flush it first so our immediate draws are not painted over by it.
+        mc.getBufferBuilders().getEntityVertexConsumers().draw();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
@@ -734,15 +752,17 @@ public class Render2DEngine {
         endRender();
     }
 
-    public static void drawMainMenuShader(MatrixStack matrices, float x, float y, float width, float height) {
-        BufferBuilder bb = preShaderDraw(matrices, x, y, width, height);
-        MAIN_MENU_PROGRAM.setParameters(x, y, width, height);
-        MAIN_MENU_PROGRAM.use();
-        BufferRenderer.drawWithGlobalProgram(bb.end());
-        endRender();
-    }
+    private static int debugDraws = 0;
 
     public static BufferBuilder preShaderDraw(MatrixStack matrices, float x, float y, float width, float height) {
+        if (debugDraws < 3) {
+            debugDraws++;
+            com.mojang.logging.LogUtils.getLogger().info("[AQUA-DEBUG] preShaderDraw {}x{} at ({}, {}) shader={} depthTest={} blend={}",
+                    width, height, x, y,
+                    RenderSystem.getShader() == null ? "null" : RenderSystem.getShader().getName(),
+                    org.lwjgl.opengl.GL11.glIsEnabled(org.lwjgl.opengl.GL11.GL_DEPTH_TEST),
+                    org.lwjgl.opengl.GL11.glIsEnabled(org.lwjgl.opengl.GL11.GL_BLEND));
+        }
         setupRender();
         Matrix4f matrix = matrices.peek().getPositionMatrix();
         BufferBuilder buffer = Tessellator.getInstance().getBuffer();
@@ -837,7 +857,6 @@ public class Render2DEngine {
 
     public static void initShaders() {
         HUD_SHADER = new HudShader();
-        MAIN_MENU_PROGRAM = new MainMenuProgram();
         TEXTURE_COLOR_PROGRAM = new TextureColorProgram();
         ARC_PROGRAM = new ArcShader();
         RECTANGLE_SHADER = new RectangleShader();

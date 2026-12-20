@@ -54,6 +54,7 @@ public abstract class ResettableManagedShaderBase<S extends AutoCloseable> imple
         this.release();
         MinecraftClient mc = MinecraftClient.getInstance();
         this.shader = parseShader(resourceManager, mc, this.location);
+        LogUtils.getLogger().info("[AQUA-DEBUG] shader initialized: {}", this.location);
         this.setup(mc.getWindow().getFramebufferWidth(), mc.getWindow().getFramebufferHeight());
     }
 

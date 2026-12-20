@@ -42,8 +42,6 @@ public class UnHook extends Module { // Йо фабос, засунь в о4ко
                         continue;
                     module.disable();
                 }
-                ClientSettings.customMainMenu.setValue(false);
-
                 // Clean icon
                 try {
                     mc.getWindow().setIcon(mc.getDefaultResourcePack(), SharedConstants.getGameVersion().isStable() ? Icons.RELEASE : Icons.SNAPSHOT);
@@ -92,8 +90,6 @@ public class UnHook extends Module { // Йо фабос, засунь в о4ко
                 continue;
             module.enable();
         }
-        ClientSettings.customMainMenu.setValue(true);
-
         // Rename cfg dir back
         try {
             new File("XaeroWaypoints_BACKUP092738").renameTo(new File("ThunderHackRecode"));
