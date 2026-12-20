@@ -6,7 +6,7 @@
 
 *A Minecraft client based on ThunderHack Recode.*
 
-<img width="1150" alt="AQUA Preview" src="https://github.com/user-attachments/assets/025850b7-f3e6-45b2-b151-ee3b6fd41103" />
+<img width="1150" alt="AQUA Preview" src="assets/5.gif" />
 
 [![Status](https://img.shields.io/badge/STATUS-RELEASED-00b894?style=flat-square)](https://github.com/Negatyww/aqua-client)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-3C8527?style=flat-square)](https://minecraft.net)
