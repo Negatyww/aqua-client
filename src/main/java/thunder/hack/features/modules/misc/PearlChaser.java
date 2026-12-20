@@ -74,8 +74,8 @@ public class PearlChaser extends Module {
             if (Aura.target != null && ModuleManager.aura.isEnabled() && Aura.target instanceof PlayerEntity pl && !targets.containsKey(pl))
                 targets.put(pl, System.currentTimeMillis());
 
-            if (AutoCrystal.target != null && ModuleManager.autoCrystal.isEnabled() && AutoCrystal.target instanceof PlayerEntity pl && !targets.containsKey(pl))
-                targets.put(pl, System.currentTimeMillis());
+            if (AutoCrystal.target != null && ModuleManager.autoCrystal.isEnabled() && !targets.containsKey(AutoCrystal.target))
+                targets.put(AutoCrystal.target, System.currentTimeMillis());
 
             new HashMap<>(targets).forEach((k, v) -> {
                 if (System.currentTimeMillis() - v > 10000)
@@ -157,7 +157,7 @@ public class PearlChaser extends Module {
             if (epSlot != -1) {
                 mc.player.getInventory().selectedSlot = epSlot;
                 sendPacket(new UpdateSelectedSlotC2SPacket(epSlot));
-                sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, yaw, pitch));
+                sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
                 sendPacket(new HandSwingC2SPacket(Hand.MAIN_HAND));
                 mc.player.getInventory().selectedSlot = originalSlot;
                 sendPacket(new UpdateSelectedSlotC2SPacket(originalSlot));

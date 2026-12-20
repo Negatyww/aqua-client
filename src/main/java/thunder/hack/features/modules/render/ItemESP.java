@@ -104,7 +104,8 @@ public class ItemESP extends Module {
             Render2DEngine.setupRender();
             RenderSystem.setShader(GameRenderer::getPositionColorProgram);
 
-            BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+            BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+            bufferBuilder.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
 
             for (Entity ent : mc.world.getEntities()) {
                 if (!(ent instanceof ItemEntity)) continue;

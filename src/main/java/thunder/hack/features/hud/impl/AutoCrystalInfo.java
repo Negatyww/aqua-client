@@ -40,7 +40,8 @@ public class AutoCrystalInfo extends HudElement {
 
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
 
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+        bufferBuilder.begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
 
         float offset = 0;
 
@@ -51,7 +52,8 @@ public class AutoCrystalInfo extends HudElement {
 
         Render2DEngine.endBuilding(bufferBuilder);
 
-        BufferBuilder bufferBuilder2 = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder2 = Tessellator.getInstance().getBuffer();
+        bufferBuilder2.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
         offset = 0;
 

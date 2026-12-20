@@ -1,15 +1,12 @@
 package thunder.hack.injection;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderTickCounter;
 import thunder.hack.core.Managers;
 import thunder.hack.utility.render.shaders.satin.impl.ReloadableShaderEffectManager;
 import net.minecraft.client.option.Perspective;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.PickaxeItem;
 import net.minecraft.item.SwordItem;
@@ -56,18 +53,19 @@ public abstract class MixinGameRenderer {
     @Shadow
     public abstract void tick();
 
-    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/util/profiler/Profiler;pop()V", ordinal = 1, shift = At.Shift.BEFORE), method = "render")
-    void postHudRenderHook(RenderTickCounter tickCounter, boolean tick, CallbackInfo ci) {
+    @Inject(at = @At("TAIL"), method = "render")
+    void postHudRenderHook(float tickDelta, long startTime, boolean tick, CallbackInfo ci) {
         FrameRateCounter.INSTANCE.recordFrame();
     }
 
     @Inject(at = @At(value = "FIELD", target = "Lnet/minecraft/client/render/GameRenderer;renderHand:Z", opcode = Opcodes.GETFIELD, ordinal = 0), method = "renderWorld")
-    void render3dHook(RenderTickCounter tickCounter, CallbackInfo ci) {
+    void render3dHook(float tickDelta, long limitTime, MatrixStack matrices, CallbackInfo ci) {
         if (Module.fullNullCheck()) return;
 
         Camera camera = mc.gameRenderer.getCamera();
         MatrixStack matrixStack = new MatrixStack();
-        RenderSystem.getModelViewStack().pushMatrix().mul(matrixStack.peek().getPositionMatrix());
+        RenderSystem.getModelViewStack().push();
+        RenderSystem.getModelViewStack().multiplyPositionMatrix(matrixStack.peek().getPositionMatrix());
         matrixStack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
         matrixStack.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(camera.getYaw() + 180.0f));
         RenderSystem.applyModelViewMatrix();
@@ -80,17 +78,17 @@ public abstract class MixinGameRenderer {
         BlockAnimationUtility.onRender(matrixStack);
         Render3DEngine.onRender3D(matrixStack); // <- не двигать
 
-        RenderSystem.getModelViewStack().popMatrix();
+        RenderSystem.getModelViewStack().pop();
         RenderSystem.applyModelViewMatrix();
     }
 
-    @Inject(method = "renderWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(Lnet/minecraft/client/render/Camera;FLorg/joml/Matrix4f;)V", shift = At.Shift.AFTER))
-    public void postRender3dHook(RenderTickCounter tickCounter, CallbackInfo ci) {
+    @Inject(method = "renderWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;renderHand(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/Camera;F)V", shift = At.Shift.AFTER))
+    public void postRender3dHook(float tickDelta, long limitTime, MatrixStack matrices, CallbackInfo ci) {
         if (Module.fullNullCheck()) return;
         Managers.SHADER.renderShaders();
     }
 
-    @Redirect(method = "renderWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;lerp(FFF)F"))
+    @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;lerp(FFF)F"))
     private float renderWorldHook(float delta, float first, float second) {
         if (ModuleManager.noRender.isEnabled() && ModuleManager.noRender.nausea.getValue()) return 0;
         return MathHelper.lerp(delta, first, second);
@@ -101,34 +99,24 @@ public abstract class MixinGameRenderer {
         ReloadableShaderEffectManager.INSTANCE.reload(factory);
     }
 
-    @Inject(method = "updateCrosshairTarget", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/GameRenderer;findCrosshairTarget(Lnet/minecraft/entity/Entity;DDF)Lnet/minecraft/util/hit/HitResult;"), cancellable = true)
-    private void onUpdateTargetedEntity(float tickDelta, CallbackInfo info) {
+    @Inject(method = "updateTargetedEntity", at = @At("HEAD"), cancellable = true)
+    private void updateTargetedEntityHook(float tickDelta, CallbackInfo ci) {
         if (Module.fullNullCheck()) return;
 
-        /*
-        if (ModuleManager.aura.isEnabled() && Aura.target != null && mc.player.distanceTo(Aura.target) <= ModuleManager.aura.attackRange.getValue() && ModuleManager.aura.rotationMode.getValue() != Aura.Mode.None) {
-            mc.getProfiler().pop();
-            info.cancel();
-            //add vector from aura
-            mc.crosshairTarget = new EntityHitResult(Aura.target);
-        }
-         */
-
         if (ModuleManager.freeCam.isEnabled()) {
-            mc.getProfiler().pop();
-            info.cancel();
+            ci.cancel();
             mc.crosshairTarget = Managers.PLAYER.getRtxTarget(ModuleManager.freeCam.getFakeYaw(), ModuleManager.freeCam.getFakePitch(), ModuleManager.freeCam.getFakeX(), ModuleManager.freeCam.getFakeY(), ModuleManager.freeCam.getFakeZ());
+            return;
         }
-    }
 
-    @Inject(method = "findCrosshairTarget", at = @At("HEAD"), cancellable = true)
-    private void findCrosshairTargetHook(Entity camera, double blockInteractionRange, double entityInteractionRange, float tickDelta, CallbackInfoReturnable<HitResult> cir) {
         if (ModuleManager.noEntityTrace.isEnabled() && (mc.player.getMainHandStack().getItem() instanceof PickaxeItem || !NoEntityTrace.ponly.getValue())) {
             if (mc.player.getMainHandStack().getItem() instanceof SwordItem && NoEntityTrace.noSword.getValue()) return;
-            double d = Math.max(blockInteractionRange, entityInteractionRange);
-            Vec3d vec3d = camera.getCameraPosVec(tickDelta);
-            HitResult hitResult = camera.raycast(d, tickDelta, false);
-            cir.setReturnValue(ensureTargetInRangeCustom(hitResult, vec3d, blockInteractionRange));
+            ci.cancel();
+            mc.targetedEntity = null;
+            double d = mc.interactionManager.getReachDistance();
+            Vec3d vec3d = mc.player.getCameraPosVec(tickDelta);
+            HitResult hitResult = mc.player.raycast(d, tickDelta, false);
+            mc.crosshairTarget = ensureTargetInRangeCustom(hitResult, vec3d, d);
         }
     }
 
@@ -199,7 +187,7 @@ public abstract class MixinGameRenderer {
     }
 
     @Inject(method = "renderFloatingItem", at = @At("HEAD"), cancellable = true)
-    private void renderFloatingItemHook(DrawContext context, float tickDelta, CallbackInfo ci) {
+    private void renderFloatingItemHook(int x, int y, float tickDelta, CallbackInfo ci) {
         if (ModuleManager.totemAnimation.isEnabled()) {
             ModuleManager.totemAnimation.renderFloatingItem(tickDelta);
             ci.cancel();

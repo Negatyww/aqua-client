@@ -83,7 +83,7 @@ public class ClickGUI extends Screen {
             }
             firstOpen = false;
         } else {
-            if (windows.getFirst().getX() < 0 || windows.getFirst().getY() < 0) {
+            if (windows.get(0).getX() < 0 || windows.get(0).getY() < 0) {
                 float offset = 0;
 
                 int halfWidth = mc.getWindow().getScaledWidth() / 2;
@@ -140,9 +140,6 @@ public class ClickGUI extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        if (ModuleManager.clickGui.blur.getValue())
-            applyBlur(delta);
-
         anyHovered = false;
 
         ClickGui.Image image = ModuleManager.clickGui.image.getValue();
@@ -172,7 +169,7 @@ public class ClickGUI extends Screen {
 
 
         if (Module.fullNullCheck())
-            renderBackground(context, mouseX, mouseY, delta);
+            renderBackground(context);
         //   Render2DEngine.drawMainMenuShader(context.getMatrices(), 0, 0, mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
 
         if (ModuleManager.clickGui.scrollMode.getValue() == ClickGui.scrollModeEn.Old) {
@@ -230,9 +227,9 @@ public class ClickGUI extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double verticalAmount) {
         scrollY += (int) (verticalAmount * 5D);
-        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        return super.mouseScrolled(mouseX, mouseY, verticalAmount);
     }
 
     @Override

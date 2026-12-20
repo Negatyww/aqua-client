@@ -85,7 +85,8 @@ public class Trails extends Module {
                     RenderSystem.depthFunc(GL11.GL_LEQUAL);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
                     for (int i = 0; i < ((IEntity) entity).getTrails().size(); i++) {
                         Trail ctx = ((IEntity) entity).getTrails().get(i);
@@ -115,7 +116,8 @@ public class Trails extends Module {
                 RenderSystem.enableDepthTest();
                 RenderSystem.depthMask(false);
                 RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-                BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+                bufferBuilder.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 int size = ((IEntity) entity).getTrails().size();
                 if (!((IEntity) entity).getTrails().isEmpty()) {
@@ -167,10 +169,11 @@ public class Trails extends Module {
                     RenderSystem.enableDepthTest();
                     RenderSystem.depthFunc(GL11.GL_LEQUAL);
 
-                    float step = (float) (mc.player.getBoundingBox().getLengthY() / 5f);
+                    float step = (float) (mc.player.getBoundingBox().getYLength() / 5f);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
 
                     for (int i = 0; i < ((IEntity) entity).getTrails().size(); i++) {
@@ -182,7 +185,8 @@ public class Trails extends Module {
                     Render2DEngine.endBuilding(bufferBuilder);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
                     for (int i = 0; i < ((IEntity) entity).getTrails().size(); i++) {
                         Trail ctx = ((IEntity) entity).getTrails().get(i);
                         Vec3d pos = ctx.interpolate(Render3DEngine.getTickDelta());
@@ -192,7 +196,8 @@ public class Trails extends Module {
                     Render2DEngine.endBuilding(bufferBuilder);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
                     for (int i = 0; i < ((IEntity) entity).getTrails().size(); i++) {
                         Trail ctx = ((IEntity) entity).getTrails().get(i);
                         Vec3d pos = ctx.interpolate(Render3DEngine.getTickDelta());
@@ -202,7 +207,8 @@ public class Trails extends Module {
                     Render2DEngine.endBuilding(bufferBuilder);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
                     for (int i = 0; i < ((IEntity) entity).getTrails().size(); i++) {
                         Trail ctx = ((IEntity) entity).getTrails().get(i);
                         Vec3d pos = ctx.interpolate(Render3DEngine.getTickDelta());
@@ -212,7 +218,8 @@ public class Trails extends Module {
                     Render2DEngine.endBuilding(bufferBuilder);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
                     for (int i = 0; i < ((IEntity) entity).getTrails().size(); i++) {
                         Trail ctx = ((IEntity) entity).getTrails().get(i);
                         Vec3d pos = ctx.interpolate(Render3DEngine.getTickDelta());
@@ -246,7 +253,8 @@ public class Trails extends Module {
             }
 
             RenderSystem.setShader(GameRenderer::getPositionTexColorProgram);
-            BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+            bufferBuilder.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
             if (mc.player != null && mc.world != null)
                 particles.forEach(p -> p.render(stack, bufferBuilder));

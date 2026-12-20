@@ -3,6 +3,7 @@ package thunder.hack.features.modules.misc;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Items;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.scoreboard.Team;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import thunder.hack.core.Managers;
@@ -51,8 +52,8 @@ public class AutoLeave extends Module {
             return;
 
         for (PlayerEntity pl : mc.world.getPlayers()) {
-            if (pl.getScoreboardTeam() != null && antiHelperLeave.getValue()) {
-                String prefix = pl.getScoreboardTeam().getPrefix().getString();
+            if (pl.getScoreboardTeam() instanceof Team team && antiHelperLeave.getValue()) {
+                String prefix = team.getPrefix().getString();
                 if (isStaff(Formatting.strip(prefix)))
                     continue;
             }

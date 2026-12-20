@@ -244,7 +244,8 @@ public class FontRenderer implements Closeable {
                 RenderSystem.setShaderTexture(0, identifier);
                 List<DrawEntry> objects = GLYPH_PAGE_CACHE.get(identifier);
 
-                bb = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                bb = Tessellator.getInstance().getBuffer();
+                bb.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (DrawEntry object : objects) {
                     float xo = object.atX;

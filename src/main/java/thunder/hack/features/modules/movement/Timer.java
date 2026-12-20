@@ -1,8 +1,8 @@
 package thunder.hack.features.modules.movement;
 
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.network.packet.s2c.common.CommonPingS2CPacket;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.KeepAliveS2CPacket;
 import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
 import net.minecraft.util.math.MathHelper;
 import thunder.hack.ThunderHack;
@@ -79,7 +79,7 @@ public class Timer extends Module {
     @EventHandler
     public void onPacketReceive(PacketEvent.Receive e) {
         if (mode.is(Mode.Grim)) {
-            if (e.getPacket() instanceof CommonPingS2CPacket
+            if (e.getPacket() instanceof KeepAliveS2CPacket
                     && ThunderHack.core.getSetBackTime() > 2000) {
                 if (System.currentTimeMillis() - cancelTime > 25000) {
                     cancelTime = System.currentTimeMillis();
@@ -88,7 +88,7 @@ public class Timer extends Module {
                 }
 
                 if (!MovementUtility.isMoving())
-                    energy = Math.clamp(energy + 0.005f, 0f, 1f);
+                    energy = MathHelper.clamp(energy + 0.005f, 0f, 1f);
 
                 e.cancel();
             }
@@ -129,7 +129,7 @@ public class Timer extends Module {
 
     public void onEntitySync() {
         if (mode.is(Mode.Matrix))
-            energy = Math.clamp(notMoving() ? energy + 0.025f : energy - (old.getValue() ? 0.005f : 0), 0f, 1f);
+            energy = MathHelper.clamp(notMoving() ? energy + 0.025f : energy - (old.getValue() ? 0.005f : 0), 0f, 1f);
 
         prevPosX = mc.player.getX();
         prevPosY = mc.player.getY();

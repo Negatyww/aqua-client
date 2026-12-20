@@ -3,8 +3,8 @@ package thunder.hack.features.modules.movement;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
-import net.minecraft.network.packet.s2c.common.CommonPingS2CPacket;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.KeepAliveS2CPacket;
 import net.minecraft.network.packet.s2c.play.ExplosionS2CPacket;
 import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
 import net.minecraft.util.math.BlockPos;
@@ -132,7 +132,7 @@ public class Velocity extends Module {
 
         // PING
         if (mode.getValue() == modeEn.OldGrim) {
-            if (e.getPacket() instanceof CommonPingS2CPacket && grimTicks > 0) {
+            if (e.getPacket() instanceof KeepAliveS2CPacket && grimTicks > 0) {
                 e.cancel();
                 grimTicks--;
             }

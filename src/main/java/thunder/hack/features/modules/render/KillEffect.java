@@ -67,7 +67,7 @@ public class KillEffect extends Module {
             case LightningBolt -> renderEntities.forEach((entity, time) -> {
                 LightningEntity lightningEntity = new LightningEntity(EntityType.LIGHTNING_BOLT, mc.world);
                 lightningEntity.refreshPositionAfterTeleport(entity.getX(), entity.getY(), entity.getZ());
-                mc.world.addEntity(lightningEntity);
+                mc.world.addEntity(lightningEntity.getId(), lightningEntity);
                 renderEntities.remove(entity);
                 lightingEntities.put(entity, System.currentTimeMillis());
             });

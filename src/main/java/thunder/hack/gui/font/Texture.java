@@ -14,7 +14,14 @@ public class Texture {
     }
 
     String validatePath(String path) {
-        if (Identifier.isPathValid(path)) {
+        boolean valid = true;
+        for (char c : path.toCharArray()) {
+            if (!Identifier.isPathCharacterValid(c)) {
+                valid = false;
+                break;
+            }
+        }
+        if (valid) {
             return path;
         }
         StringBuilder ret = new StringBuilder();

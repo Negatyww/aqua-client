@@ -30,7 +30,7 @@ public class TunnelEsp extends Module {
         try {
             for (Box box_ : renderBoxes) {
                 // рандомные генерации
-                if (box_.getLengthZ() < 5 && box_.getLengthX() < 5)
+                if (box_.getZLength() < 5 && box_.getXLength() < 5)
                     continue;
 
                 if (box.getValue()) Render3DEngine.drawFilledBox(stack, box_, color.getValue().getColorObject());

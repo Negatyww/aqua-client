@@ -36,7 +36,8 @@ public class TelemetryManager implements IManager {
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
 
-        try (HttpClient client = HttpClient.newHttpClient()) {
+        try {
+            HttpClient client = HttpClient.newHttpClient();
             client.send(req, HttpResponse.BodyHandlers.ofString());
         } catch (Throwable ignored) {
         }
@@ -48,7 +49,8 @@ public class TelemetryManager implements IManager {
                 .build();
         final List<String> names = new ArrayList<>();
 
-        try (final HttpClient client = HttpClient.newHttpClient()) {
+        try {
+            final HttpClient client = HttpClient.newHttpClient();
             final HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             JsonArray array = JsonParser.parseString(response.body()).getAsJsonArray();
             array.forEach(e -> names.add(e.getAsJsonObject().get("name").getAsString()));

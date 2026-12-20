@@ -109,7 +109,7 @@ public class LegacyHud extends Module {
         if (potions.getValue()) {
             List<StatusEffectInstance> effects = new ArrayList<>(mc.player.getStatusEffects());
             for (StatusEffectInstance potionEffect : effects) {
-                StatusEffect potion = potionEffect.getEffectType().value();
+                StatusEffect potion = potionEffect.getEffectType();
                 String power = "";
                 switch (potionEffect.getAmplifier()) {
                     case 0 -> power = "I";
@@ -120,7 +120,7 @@ public class LegacyHud extends Module {
                 }
                 String s = potion.getName().getString() + " " + power;
                 String s2 = getDuration(potionEffect) + "";
-                Color c = new Color(potionEffect.getEffectType().value().getColor());
+                Color c = new Color(potionEffect.getEffectType().getColor());
 
                 if (renderingUp.getValue()) {
                     i += offset;

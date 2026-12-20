@@ -196,7 +196,7 @@ public class Phase extends Module {
 
                 if (epSlot != -1) {
                     InventoryUtility.switchTo(epSlot);
-                    sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+                    sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
                     sendPacket(new HandSwingC2SPacket(Hand.MAIN_HAND));
                     InventoryUtility.switchTo(prevItem);
                     if (autoDisable.getValue())

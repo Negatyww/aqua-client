@@ -265,7 +265,7 @@ public class Aura extends Module {
             enableSprint();
 
         if (block && unpressShield.getValue())
-            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, rotationYaw, rotationPitch));
+            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id));
 
         if (rotationMode.is(Mode.Grim))
             sendPacket(new PlayerMoveC2SPacket.Full(mc.player.getX(), mc.player.getY(), mc.player.getZ(), mc.player.getYaw(), mc.player.getPitch(), mc.player.isOnGround()));
@@ -625,9 +625,9 @@ public class Aura extends Module {
         float minMotionY = 0.001f;
         float maxMotionY = 0.03f;
 
-        double lenghtX = target.getBoundingBox().getLengthX();
-        double lenghtY = target.getBoundingBox().getLengthY();
-        double lenghtZ = target.getBoundingBox().getLengthZ();
+        double lenghtX = target.getBoundingBox().getXLength();
+        double lenghtY = target.getBoundingBox().getYLength();
+        double lenghtZ = target.getBoundingBox().getZLength();
 
 
         // Задаем начальную скорость точки
@@ -687,7 +687,7 @@ public class Aura extends Module {
 
                 for (float x1 = -halfBox; x1 <= halfBox; x1 += 0.05f) {
                     for (float z1 = -halfBox; z1 <= halfBox; z1 += 0.05f) {
-                        for (float y1 = 0.05f; y1 <= target.getBoundingBox().getLengthY(); y1 += 0.15f) {
+                        for (float y1 = 0.05f; y1 <= target.getBoundingBox().getYLength(); y1 += 0.15f) {
 
                             Vec3d v1 = new Vec3d(target.getX() + x1, target.getY() + y1, target.getZ() + z1);
 
@@ -715,12 +715,12 @@ public class Aura extends Module {
         }
 
         float[] rotation;
-        float halfBox = (float) (target.getBoundingBox().getLengthX() / 2f);
+        float halfBox = (float) (target.getBoundingBox().getXLength() / 2f);
 
         // уменьшил частоту выборки
         for (float x1 = -halfBox; x1 <= halfBox; x1 += 0.15f) {
             for (float z1 = -halfBox; z1 <= halfBox; z1 += 0.15f) {
-                for (float y1 = 0.05f; y1 <= target.getBoundingBox().getLengthY(); y1 += 0.25f) {
+                for (float y1 = 0.05f; y1 <= target.getBoundingBox().getYLength(); y1 += 0.25f) {
                     if (PlayerUtility.squaredDistanceFromEyes(new Vec3d(target.getX() + x1, target.getY() + y1, target.getZ() + z1)) > getSquaredRotateDistance())
                         continue;
 

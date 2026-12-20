@@ -68,7 +68,7 @@ public final class AimBot extends Module {
 
             if (nearestTarget == null) return;
 
-            float currentDuration = (float) (mc.player.getActiveItem().getMaxUseTime(mc.player) - mc.player.getItemUseTime()) / 20.0f;
+            float currentDuration = (float) (mc.player.getActiveItem().getMaxUseTime() - mc.player.getItemUseTime()) / 20.0f;
 
             currentDuration = (currentDuration * currentDuration + currentDuration * 2.0f) / 3.0f;
 
@@ -139,7 +139,7 @@ public final class AimBot extends Module {
         if (mode.is(Mode.CSAim)) {
             if (target != null && (mc.player.canSee(target) || ignoreWalls.getValue())) {
                 if (mc.player.age % delay.getValue() == 0) {
-                    event.addPostAction(() -> sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch())));
+                    event.addPostAction(() -> sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id)));
                 }
             } else {
                 rotationYaw = mc.player.getYaw();

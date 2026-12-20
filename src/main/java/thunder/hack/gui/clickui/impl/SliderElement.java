@@ -2,7 +2,7 @@ package thunder.hack.gui.clickui.impl;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.util.StringHelper;
+import net.minecraft.SharedConstants;
 import net.minecraft.util.math.MathHelper;
 import org.lwjgl.glfw.GLFW;
 import thunder.hack.ThunderHack;
@@ -142,7 +142,7 @@ public class SliderElement extends AbstractElement {
 
     @Override
     public void charTyped(char key, int keyCode) {
-        if (StringHelper.isValidChar(key)) {
+        if (SharedConstants.isValidChar(key)) {
             String k = (key == '-' ? "-" : ".");
             try {
                 k = String.valueOf(Integer.parseInt(String.valueOf(key)));

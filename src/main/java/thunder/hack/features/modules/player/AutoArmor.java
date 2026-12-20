@@ -1,7 +1,7 @@
 package thunder.hack.features.modules.player;
 
 import net.minecraft.client.gui.screen.ChatScreen;
-import net.minecraft.component.type.ItemEnchantmentsComponent;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.entity.EquipmentSlot;
@@ -22,6 +22,7 @@ import thunder.hack.utility.player.MovementUtility;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 public class AutoArmor extends Module {
     public AutoArmor() {
@@ -77,7 +78,7 @@ public class AutoArmor extends Module {
             if (slot != -1) {
                 if ((armorPiece.getPrevProt() == -1 || !oldVersion.getValue()) && slot < 9) {
                     InventoryUtility.saveAndSwitchTo(slot);
-                    sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+                    sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
                     InventoryUtility.returnSlot();
                 } else {
                     if (MovementUtility.isMoving() && noMove.getValue())
@@ -106,7 +107,7 @@ public class AutoArmor extends Module {
         if (is.getItem() instanceof ArmorItem || is.getItem() instanceof ElytraItem) {
             int prot = 0;
 
-            EquipmentSlot slot = is.getItem() instanceof ArmorItem ai ? ai.getSlotType() : EquipmentSlot.BODY;
+            EquipmentSlot slot = is.getItem() instanceof ArmorItem ai ? ai.getSlotType() : EquipmentSlot.CHEST;
 
             if (is.getItem() instanceof ElytraItem) {
                 if (!ElytraItem.isUsable(is))
@@ -127,7 +128,7 @@ public class AutoArmor extends Module {
                     if(head.is(EnchantPriority.Protection)) protectionMultiplier *= 2;
                     else blastMultiplier *= 2;
                 }
-                case BODY -> {
+                case CHEST -> {
                     if(body.is(EnchantPriority.Protection)) protectionMultiplier *= 2;
                     else blastMultiplier *= 2;
                 }
@@ -142,16 +143,15 @@ public class AutoArmor extends Module {
             }
 
             if (is.hasEnchantments()) {
-                ItemEnchantmentsComponent enchants = EnchantmentHelper.getEnchantments(is);
+                Map<Enchantment, Integer> enchants = EnchantmentHelper.get(is);
 
-                //mc.world.getRegistryManager().get(Enchantments.BLAST_PROTECTION.getRegistryRef()).getEntry(Enchantments.BLAST_PROTECTION).get()
-                if (enchants.getEnchantments().contains(mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(Enchantments.PROTECTION).get()))
-                    prot += enchants.getLevel(mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(Enchantments.PROTECTION).get()) * protectionMultiplier;
+                if (enchants.containsKey(Enchantments.PROTECTION))
+                    prot += enchants.get(Enchantments.PROTECTION) * protectionMultiplier;
 
-                if (enchants.getEnchantments().contains(mc.world.getRegistryManager().get(Enchantments.BLAST_PROTECTION.getRegistryRef()).getEntry(Enchantments.BLAST_PROTECTION).get()))
-                    prot += enchants.getLevel(mc.world.getRegistryManager().get(Enchantments.BLAST_PROTECTION.getRegistryRef()).getEntry(Enchantments.BLAST_PROTECTION).get()) * blastMultiplier;
+                if (enchants.containsKey(Enchantments.BLAST_PROTECTION))
+                    prot += enchants.get(Enchantments.BLAST_PROTECTION) * blastMultiplier;
 
-                if (enchants.getEnchantments().contains(mc.world.getRegistryManager().get(Enchantments.BLAST_PROTECTION.getRegistryRef()).getEntry(Enchantments.BINDING_CURSE).get()) && ignoreCurse.getValue())
+                if (enchants.containsKey(Enchantments.BINDING_CURSE) && ignoreCurse.getValue())
                     prot = -999;
             }
 

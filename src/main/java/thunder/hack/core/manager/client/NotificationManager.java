@@ -36,7 +36,7 @@ public class NotificationManager implements IManager {
         float startY = isDefault() ? mc.getWindow().getScaledHeight() - 36f : mc.getWindow().getScaledHeight() / 2f + 25;
 
         if (notifications.size() > 8)
-            notifications.removeFirst();
+            notifications.remove(0);
 
         notifications.removeIf(Notification::shouldDelete);
 

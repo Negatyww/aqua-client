@@ -108,10 +108,10 @@ public class AutoTrader extends Module {
         boolean selectedBuyItem = (offer.getSellItem().getItem().getTranslationKey().equals("item.minecraft." + buyItem.getValue())
                 || offer.getSellItem().getItem().getTranslationKey().equals("block.minecraft." + buyItem.getValue()));
 
-        boolean selectedSellItem = (offer.getDisplayedFirstBuyItem().getItem().getTranslationKey().equals("item.minecraft." + sellItem.getValue())
-                || offer.getDisplayedFirstBuyItem().getItem().getTranslationKey().equals("block.minecraft." + sellItem.getValue()));
+        boolean selectedSellItem = (offer.getAdjustedFirstBuyItem().getItem().getTranslationKey().equals("item.minecraft." + sellItem.getValue())
+                || offer.getAdjustedFirstBuyItem().getItem().getTranslationKey().equals("block.minecraft." + sellItem.getValue()));
 
-        boolean haveItems = offer.getDisplayedFirstBuyItem().getCount() <= InventoryUtility.getItemCount(offer.getDisplayedFirstBuyItem().getItem());
+        boolean haveItems = offer.getAdjustedFirstBuyItem().getCount() <= InventoryUtility.getItemCount(offer.getAdjustedFirstBuyItem().getItem());
 
         boolean canBuy = selectedBuyItem && !offer.isDisabled() && buy.getValue().isEnabled();
 

@@ -12,7 +12,8 @@ import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.handler.flow.FlowControlHandler;
 import io.netty.handler.proxy.Socks5ProxyHandler;
 import io.netty.handler.timeout.ReadTimeoutHandler;
-import net.minecraft.network.handler.NetworkStateTransitions;
+import net.minecraft.network.ClientConnection;
+import net.minecraft.network.NetworkSide;
 import thunder.hack.core.manager.IManager;
 
 import java.io.*;
@@ -113,10 +114,9 @@ public class ProxyManager implements IManager {
                             @Override
                             protected void initChannel(SocketChannel ch) {
                                 ch.pipeline().addLast(new FlowControlHandler())
-                                        .addLast("timeout_proxy_checker", new ReadTimeoutHandler(8))
-                                        .addLast("inbound_proxy_checker", new NetworkStateTransitions.InboundConfigurer())
-                                        .addLast("outbound_proxy_checker", new NetworkStateTransitions.OutboundConfigurer())
-                                        .addLast(new Socks5ProxyHandler(new InetSocketAddress(proxy.getIp(), proxy.getPort()), proxy.getL(), proxy.getP()))
+                                        .addLast("timeout_proxy_checker", new ReadTimeoutHandler(8));
+                                ClientConnection.addHandlers(ch.pipeline(), NetworkSide.CLIENTBOUND);
+                                ch.pipeline().addLast(new Socks5ProxyHandler(new InetSocketAddress(proxy.getIp(), proxy.getPort()), proxy.getL(), proxy.getP()))
                                         .addLast(new ProxyHandler());
                             }
                         });

@@ -58,7 +58,7 @@ public class Chams extends Module {
         One, Two, Three
     }
 
-    private final Identifier crystalTexture = Identifier.of("textures/entity/end_crystal/end_crystal.png");
+    private final Identifier crystalTexture = new Identifier("textures/entity/end_crystal/end_crystal.png");
     private static final float SINE_45_DEGREES = (float) Math.sin(0.7853981633974483);
 
     public void renderCrystal(EndCrystalEntity endCrystalEntity, float f, float g, MatrixStack matrixStack, int i, ModelPart core, ModelPart frame) {
@@ -77,10 +77,12 @@ public class Chams extends Module {
                 RenderSystem.setShaderTexture(0, TextureStorage.crystalTexture2);
             }
             RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-            buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+            buffer = Tessellator.getInstance().getBuffer();
+            buffer.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
         } else {
             RenderSystem.setShader(GameRenderer::getPositionProgram);
-            buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
+            buffer = Tessellator.getInstance().getBuffer();
+            buffer.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
         }
 
         matrixStack.push();
@@ -122,12 +124,14 @@ public class Chams extends Module {
         BufferBuilder buffer;
 
         if (!simple.getValue()) {
-            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) pe).getSkinTextures().texture());
+            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) pe).getSkinTexture());
             RenderSystem.setShader(GameRenderer::getPositionTexProgram);
-            buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+            buffer = Tessellator.getInstance().getBuffer();
+            buffer.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
         } else {
             RenderSystem.setShader(GameRenderer::getPositionProgram);
-            buffer = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
+            buffer = Tessellator.getInstance().getBuffer();
+            buffer.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
         }
 
         float n;
@@ -195,7 +199,7 @@ public class Chams extends Module {
         model.animateModel(pe, o, n, g);
         model.setAngles(pe, o, n, l, k, m);
         int p = LivingEntityRenderer.getOverlay(pe, 0);
-        model.render(matrixStack, buffer, i, p);
+        model.render(matrixStack, buffer, i, p, 1f, 1f, 1f, 1f);
         Render2DEngine.endBuilding(buffer);
         RenderSystem.disableBlend();
         RenderSystem.disableCull();
@@ -215,7 +219,7 @@ public class Chams extends Module {
         float m;
         if (abstractClientPlayerEntity.isFallFlying()) {
             setupTransforms(abstractClientPlayerEntity, matrixStack, f, g, h);
-            l = (float) abstractClientPlayerEntity.getFallFlyingTicks() + h;
+            l = (float) abstractClientPlayerEntity.getRoll() + h;
             m = MathHelper.clamp(l * l / 100.0F, 0.0F, 1.0F);
             if (!abstractClientPlayerEntity.isUsingRiptide()) {
                 matrixStack.multiply(RotationAxis.POSITIVE_X.rotationDegrees(m * (-90.0F - k)));

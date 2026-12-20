@@ -3,7 +3,7 @@ package thunder.hack.gui.windows.impl;
 import com.google.common.collect.Lists;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.util.StringHelper;
+import net.minecraft.SharedConstants;
 import org.lwjgl.glfw.GLFW;
 import thunder.hack.core.Managers;
 import thunder.hack.features.modules.client.HudEditor;
@@ -197,7 +197,7 @@ public class ConfigWindow extends WindowBase {
 
     @Override
     public void charTyped(char key, int keyCode) {
-        if (StringHelper.isValidChar(key) && listeningId != -1) {
+        if (SharedConstants.isValidChar(key) && listeningId != -1) {
             if (listeningId == -2)
                 search = search + key;
 

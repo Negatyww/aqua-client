@@ -16,15 +16,12 @@ import net.minecraft.entity.decoration.EndCrystalEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.item.Items;
-import net.minecraft.particle.EntityEffectParticleEffect;
-import net.minecraft.particle.ParticleEffect;
 import net.minecraft.util.math.*;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Vector4d;
 import thunder.hack.core.Managers;
 import thunder.hack.gui.font.FontRenderers;
-import thunder.hack.injection.accesors.IAreaEffectCloudEntity;
 import thunder.hack.injection.accesors.IBeaconBlockEntity;
 import thunder.hack.features.modules.Module;
 import thunder.hack.features.modules.client.HudEditor;
@@ -102,7 +99,8 @@ public class ESP extends Module {
                     Render3DEngine.setupRender();
                     RenderSystem.disableDepthTest();
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
                     for (int i = 0; i <= 360; i += 6) {
                         double v = Math.sin(Math.toRadians(i));
@@ -113,7 +111,8 @@ public class ESP extends Module {
                     Render2DEngine.endBuilding(bufferBuilder);
 
                     RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                    bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    bufferBuilder = Tessellator.getInstance().getBuffer();
+                    bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
                     for (int i = 0; i <= 360; i += 6) {
                         double v = Math.sin(Math.toRadians(i));
                         double u = Math.cos(Math.toRadians(i));
@@ -161,7 +160,8 @@ public class ESP extends Module {
                 Render3DEngine.setupRender();
                 RenderSystem.disableDepthTest();
                 RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+                bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
                 for (int i = 0; i <= 360; i += 6) {
                     double v = Math.sin(Math.toRadians(i));
@@ -172,7 +172,8 @@ public class ESP extends Module {
                 Render2DEngine.endBuilding(bufferBuilder);
 
                 RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-                bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                bufferBuilder = Tessellator.getInstance().getBuffer();
+                bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
                 for (int i = 0; i <= 360; i += 6) {
                     double v = Math.sin(Math.toRadians(i));
                     double u = Math.cos(Math.toRadians(i));
@@ -315,7 +316,8 @@ public class ESP extends Module {
         Matrix4f matrix = context.getMatrices().peek().getPositionMatrix();
         Render2DEngine.setupRender();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+        bufferBuilder.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
 
         for (Entity ent : mc.world.getEntities())
             if (shouldRender(ent))
@@ -439,11 +441,7 @@ public class ESP extends Module {
     }
 
     private int getAreaCloudColor(AreaEffectCloudEntity ent) {
-        ParticleEffect particleEffect = ent.getParticleType();
-        if (particleEffect instanceof EntityEffectParticleEffect effect) {
-            return ((IAreaEffectCloudEntity)ent).getPotionContentsComponent().getColor();
-        }
-        return -1;
+        return ent.getColor();
     }
 
     public static float getRotations(Vec2f vec) {

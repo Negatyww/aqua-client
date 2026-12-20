@@ -36,7 +36,7 @@ public class UnHook extends Module { // Йо фабос, засунь в о4ко
         mc.setScreen(null);
 
         Managers.ASYNC.run(() -> {
-            mc.executeSync(() -> {
+            mc.execute(() -> {
                 for (Module module : list) {
                     if (module.equals(this))
                         continue;

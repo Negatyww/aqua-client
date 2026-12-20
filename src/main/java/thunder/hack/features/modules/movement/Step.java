@@ -1,7 +1,6 @@
 package thunder.hack.features.modules.movement;
 
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import thunder.hack.ThunderHack;
 import thunder.hack.core.manager.client.ModuleManager;
@@ -99,7 +98,7 @@ public class Step extends Module {
     }
 
     private void setStepHeight(float v) {
-        mc.player.getAttributeInstance(EntityAttributes.GENERIC_STEP_HEIGHT).setBaseValue(v);
+        mc.player.setStepHeight(v);
     }
 
     public enum Mode {NCP, VANILLA}

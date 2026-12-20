@@ -18,7 +18,6 @@ import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
-import net.minecraft.network.packet.s2c.common.CommonPingS2CPacket;
 import net.minecraft.network.packet.s2c.play.*;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.sound.SoundCategory;
@@ -332,7 +331,7 @@ public class ElytraPlus extends Module {
                 disable(isRu() ? "Выключен из-за флага!" : "Disabled due to flag!");
         }
 
-        if (e.getPacket() instanceof CommonPingS2CPacket && mode.is(Mode.FireWork) && grim.getValue().isEnabled() && fireWorkExtender.getValue() && flying)
+        if (e.getPacket() instanceof KeepAliveS2CPacket && mode.is(Mode.FireWork) && grim.getValue().isEnabled() && fireWorkExtender.getValue() && flying)
             if (!pingTimer.passedMs(50000)) {
                 if (pingTimer.passedMs(1000) && PlayerUtility.getSquaredDistance2D(flightZonePos) < 7000)
                     e.cancel();
@@ -420,7 +419,8 @@ public class ElytraPlus extends Module {
             RenderSystem.disableCull();
             Tessellator tessellator = Tessellator.getInstance();
             RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-            BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+            BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+            bufferBuilder.begin(VertexFormat.DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
             float cos;
             float sin;
@@ -723,7 +723,7 @@ public class ElytraPlus extends Module {
         if (!inOffhand && prevSlot != slot)
             sendPacket(new UpdateSelectedSlotC2SPacket(slot));
 
-        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(inOffhand ? Hand.OFF_HAND : Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(inOffhand ? Hand.OFF_HAND : Hand.MAIN_HAND, id));
 
         if (!inOffhand && prevSlot != mc.player.getInventory().selectedSlot)
             sendPacket(new UpdateSelectedSlotC2SPacket(prevSlot));

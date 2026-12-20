@@ -21,7 +21,7 @@ public class PlayerEntityCopy extends OtherClientPlayerEntity {
         if (mc.world == null) return;
 
         unsetRemoved();
-        mc.world.addEntity(this);
+        mc.world.addEntity(this.getId(), this);
     }
 
     public void deSpawn() {

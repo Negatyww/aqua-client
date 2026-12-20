@@ -1,8 +1,8 @@
 package thunder.hack.features.modules.render;
 
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ContainerComponent;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
 import thunder.hack.features.modules.Module;
 import thunder.hack.setting.Setting;
 
@@ -18,7 +18,11 @@ public class Tooltips extends Module {
     public final Setting<Boolean> shulkerRegearShiftMode = new Setting<>("RegearShift", true);
 
     public static boolean hasItems(ItemStack itemStack) {
-        ContainerComponent compoundTag = itemStack.get(DataComponentTypes.CONTAINER);
-        return compoundTag != null && !compoundTag.stream().toList().isEmpty();
+        NbtCompound blockEntityTag = itemStack.getSubNbt("BlockEntityTag");
+        if (blockEntityTag != null && !blockEntityTag.getList("Items", NbtElement.COMPOUND_TYPE).isEmpty())
+            return true;
+
+        NbtCompound nbt = itemStack.getNbt();
+        return nbt != null && !nbt.getList("Items", NbtElement.COMPOUND_TYPE).isEmpty();
     }
 }

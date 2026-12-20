@@ -1,6 +1,7 @@
 package thunder.hack.features.hud.impl;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.google.common.collect.Lists;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ArmorItem;
@@ -23,7 +24,7 @@ public class ArmorHud extends HudElement {
     public void onRender2D(DrawContext context) {
         super.onRender2D(context);
         float xItemOffset = getPosX();
-        for (ItemStack itemStack : mc.player.getInventory().armor.reversed()) {
+        for (ItemStack itemStack : Lists.reverse(mc.player.getInventory().armor)) {
             if (itemStack.isEmpty()) continue;
 
             if (mode.is(Mode.V1)) {

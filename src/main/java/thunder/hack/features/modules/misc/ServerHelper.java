@@ -260,9 +260,9 @@ public class ServerHelper extends Module {
     }
 
     public int getPrice(ItemStack stack) {
-        if (stack.getComponents().toString() == null) return 999999999;
+        if (stack.getNbt() == null) return 999999999;
 
-        String string2 = StringUtils.substringBetween(stack.getComponents().toString(), "\"text\":\" $", "\"}]");
+        String string2 = StringUtils.substringBetween(stack.getNbt().toString(), "\"text\":\" $", "\"}]");
 
         if (string2 == null) return 999999999;
 
@@ -281,11 +281,11 @@ public class ServerHelper extends Module {
     private void use(SearchInvResult result, SearchInvResult invResult) {
         if (result.found()) {
             InventoryUtility.saveAndSwitchTo(result.slot());
-            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
             InventoryUtility.returnSlot();
         } else if (invResult.found()) {
             clickSlot(invResult.slot(), mc.player.getInventory().selectedSlot, SlotActionType.SWAP);
-            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+            sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
             clickSlot(invResult.slot(), mc.player.getInventory().selectedSlot, SlotActionType.SWAP);
             sendPacket(new CloseHandledScreenC2SPacket(mc.player.currentScreenHandler.syncId));
         }

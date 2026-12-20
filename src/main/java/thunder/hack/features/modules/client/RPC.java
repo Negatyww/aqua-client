@@ -1,7 +1,7 @@
 package thunder.hack.features.modules.client;
 
+import net.minecraft.client.gui.screen.AddServerScreen;
 import net.minecraft.client.gui.screen.TitleScreen;
-import net.minecraft.client.gui.screen.multiplayer.AddServerScreen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import thunder.hack.ThunderHack;
 import thunder.hack.core.Managers;
@@ -97,7 +97,7 @@ public final class RPC extends Module {
                         case Stats ->
                                 presence.state = "Hacks: " + Managers.MODULE.getEnabledModules().size() + " / " + Managers.MODULE.modules.size();
                         case Custom -> presence.state = state.getValue();
-                        case Version -> presence.state = "v" + ThunderHack.VERSION +" for mc 1.21";
+                        case Version -> presence.state = "v" + ThunderHack.VERSION +" for mc 1.20.1";
                     }
 
                     if (nickname.getValue()) {

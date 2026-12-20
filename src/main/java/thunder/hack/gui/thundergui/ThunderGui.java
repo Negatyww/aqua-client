@@ -162,7 +162,7 @@ public class ThunderGui extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         if (Module.fullNullCheck())
-            renderBackground(context, mouseX, mouseY, delta);
+            renderBackground(context);
         context.getMatrices().push();
         mouse_x = mouseX;
         mouse_y = mouseY;
@@ -651,7 +651,7 @@ public class ThunderGui extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double verticalAmount) {
         final float dWheel = (int) (verticalAmount * 10D);
         settings.forEach(component -> component.checkMouseWheel(dWheel));
         if (scroll_lock) {
@@ -666,7 +666,7 @@ public class ThunderGui extends Screen {
             friends.forEach(component -> component.scrollElement(dWheel * ThunderHackGui.scrollSpeed.getValue()));
         }
 
-        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        return super.mouseScrolled(mouseX, mouseY, verticalAmount);
     }
 
     public enum CurrentMode {

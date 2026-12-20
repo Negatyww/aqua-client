@@ -38,7 +38,7 @@ public class WindowsScreen extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         //   super.render(context, mouseX, mouseY, delta);
         if (Module.fullNullCheck())
-            renderBackground(context, mouseX, mouseY, delta);
+            renderBackground(context);
 
         MatrixStack matrices = context.getMatrices();
         int i = mc.getWindow().getScaledWidth() / 2;
@@ -117,8 +117,8 @@ public class WindowsScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double verticalAmount) {
         windows.stream().filter(WindowBase::isVisible).forEach(w -> w.mouseScrolled((int) (verticalAmount * 5D)));
-        return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+        return super.mouseScrolled(mouseX, mouseY, verticalAmount);
     }
 }

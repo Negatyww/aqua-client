@@ -1,7 +1,7 @@
 package thunder.hack.gui.clickui.impl;
 
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.util.StringHelper;
+import net.minecraft.SharedConstants;
 import org.lwjgl.glfw.GLFW;
 import thunder.hack.ThunderHack;
 import thunder.hack.gui.clickui.AbstractElement;
@@ -51,7 +51,7 @@ public class StringElement extends AbstractElement {
 
     @Override
     public void charTyped(char key, int keyCode) {
-        if (StringHelper.isValidChar(key)) {
+        if (SharedConstants.isValidChar(key)) {
             currentString = currentString + key;
         }
     }

@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "thunder.hack.injection",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_17",
   "client": [
     "JsonEffectGlShaderMixin",
     "MixinArmorFeatureRenderer",
@@ -90,7 +90,6 @@
     "MixinTridentItem",
     "MixinWorld",
     "MixinWorldChunk",
-    "accesors.IAreaEffectCloudEntity",
     "accesors.IBeaconBlockEntity",
     "accesors.IEntity",
     "accesors.IExplosion",

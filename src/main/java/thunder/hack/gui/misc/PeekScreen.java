@@ -2,19 +2,19 @@ package thunder.hack.gui.misc;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.screen.ingame.ShulkerBoxScreen;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ContainerComponent;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.Inventories;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.screen.ShulkerBoxScreenHandler;
 import net.minecraft.text.Text;
+import net.minecraft.util.collection.DefaultedList;
 import org.lwjgl.glfw.GLFW;
 import thunder.hack.features.modules.render.Tooltips;
 
 import java.util.Arrays;
-import java.util.List;
 
 public class PeekScreen extends ShulkerBoxScreen {
     private static final ItemStack[] ITEMS = new ItemStack[27];
@@ -31,9 +31,10 @@ public class PeekScreen extends ShulkerBoxScreen {
             if (Tooltips.hasItems(itemStack) && Tooltips.middleClickOpen.getValue()) {
 
                 Arrays.fill(ITEMS, ItemStack.EMPTY);
-                ContainerComponent nbt = itemStack.get(DataComponentTypes.CONTAINER);
-                if (nbt != null) {
-                    List<ItemStack> list = nbt.stream().toList();
+                NbtCompound blockEntityTag = itemStack.getSubNbt("BlockEntityTag");
+                if (blockEntityTag != null) {
+                    DefaultedList<ItemStack> list = DefaultedList.ofSize(ITEMS.length, ItemStack.EMPTY);
+                    Inventories.readNbt(blockEntityTag, list);
                     for (int i = 0; i < list.size(); i++)
                         ITEMS[i] = list.get(i);
                 }

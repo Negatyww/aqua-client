@@ -2,7 +2,6 @@ package thunder.hack.injection;
 
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.client.util.SkinTextures;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,12 +33,10 @@ public class MixinPlayerListEntry {
         getTexture(profile);
     }
 
-    @Inject(method = "getSkinTextures", at = @At("TAIL"), cancellable = true)
-    private void getCapeTexture(CallbackInfoReturnable<SkinTextures> cir) {
+    @Inject(method = "getCapeTexture", at = @At("TAIL"), cancellable = true)
+    private void getCapeTexture(CallbackInfoReturnable<Identifier> cir) {
         if (customCapeTexture != null) {
-            SkinTextures prev = cir.getReturnValue();
-            SkinTextures newTextures = new SkinTextures(prev.texture(), prev.textureUrl(), customCapeTexture, customCapeTexture, prev.model(), prev.secure());
-            cir.setReturnValue(newTextures);
+            cir.setReturnValue(customCapeTexture);
         }
     }
 
@@ -58,7 +55,7 @@ public class MixinPlayerListEntry {
                     String name = colune.split(":")[0];
                     String cape = colune.split(":")[1];
                     if (Objects.equals(profile.getName(), name)) {
-                        customCapeTexture = Identifier.of("thunderhack", "textures/capes/" + cape + ".png");
+                        customCapeTexture = new Identifier("thunderhack", "textures/capes/" + cape + ".png");
                         return;
                     }
                 }
@@ -67,7 +64,7 @@ public class MixinPlayerListEntry {
 
             for (String str : ThunderUtility.starGazer) {
                 if (profile.getName().toLowerCase().equals(str.toLowerCase()))
-                    customCapeTexture = Identifier.of("thunderhack", "textures/capes/starcape.png");
+                    customCapeTexture = new Identifier("thunderhack", "textures/capes/starcape.png");
             }
 
             if (ModuleManager.optifineCapes.isEnabled())

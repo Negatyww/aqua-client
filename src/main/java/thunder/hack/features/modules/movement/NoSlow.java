@@ -1,7 +1,6 @@
 package thunder.hack.features.modules.movement;
 
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Items;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
@@ -42,7 +41,7 @@ public class NoSlow extends Module {
             returnSneak = false;
         }
 
-        if (mc.player.isUsingItem() && !mc.player.isRiding() && !mc.player.isFallFlying()) {
+        if (mc.player.isUsingItem() && !mc.player.hasVehicle() && !mc.player.isFallFlying()) {
             switch (mode.getValue()) {
                 case StrictNCP -> sendPacket(new UpdateSelectedSlotC2SPacket(mc.player.getInventory().selectedSlot));
                 case MusteryGrief -> {
@@ -58,7 +57,7 @@ public class NoSlow extends Module {
                         sendPacket(new UpdateSelectedSlotC2SPacket(mc.player.getInventory().selectedSlot));
                     } else if (mainHand.getValue()) {
                         // TODO rotations
-                        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+                        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id));
                     }
                 }
                 case Matrix -> {
@@ -73,7 +72,7 @@ public class NoSlow extends Module {
                         sendPacket(new UpdateSelectedSlotC2SPacket(mc.player.getInventory().selectedSlot % 7 + 2));
                         sendPacket(new UpdateSelectedSlotC2SPacket(mc.player.getInventory().selectedSlot));
                     } else if (mainHand.getValue() && (mc.player.getItemUseTime() <= 3 || mc.player.age % 2 == 0)) {
-                        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+                        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.OFF_HAND, id));
                     }
                 }
                 case Matrix2 -> {
@@ -122,7 +121,7 @@ public class NoSlow extends Module {
         if (mode.getValue() == Mode.Matrix3)
             return false;
 
-        if (!food.getValue() && mc.player.getActiveItem().getComponents().contains(DataComponentTypes.FOOD))
+        if (!food.getValue() && mc.player.getActiveItem().getItem().isFood())
             return false;
 
         if (!shield.getValue() && mc.player.getActiveItem().getItem() == Items.SHIELD)
@@ -138,7 +137,7 @@ public class NoSlow extends Module {
         if (!mainHand.getValue() && mc.player.getActiveHand() == Hand.MAIN_HAND)
             return false;
 
-        if ((mc.player.getOffHandStack().getComponents().contains(DataComponentTypes.FOOD) || mc.player.getOffHandStack().getItem() == Items.SHIELD)
+        if ((mc.player.getOffHandStack().getItem().isFood() || mc.player.getOffHandStack().getItem() == Items.SHIELD)
                 && (mode.getValue() == Mode.GrimNew || mode.getValue() == Mode.Grim) && mc.player.getActiveHand() == Hand.MAIN_HAND)
             return false;
 

@@ -2,6 +2,7 @@ package thunder.hack.features.modules.misc;
 
 import meteordevelopment.orbit.EventHandler;
 import meteordevelopment.orbit.EventPriority;
+import net.minecraft.util.math.MathHelper;
 import thunder.hack.core.Managers;
 import thunder.hack.events.impl.EventKeyboardInput;
 import thunder.hack.events.impl.EventSetting;
@@ -56,8 +57,8 @@ public class AntiAFK extends Module {
         if (mc.player != null && mode.is(Mode.Simple) && !MovementUtility.isMoving() && move.getValue() && isAfk()) {
             float angleToRad = (float) Math.toRadians(9 * (mc.player.age % 40));
 
-            float sin = (float) Math.clamp(Math.sin(angleToRad), -1, 1);
-            float cos = (float) Math.clamp(Math.cos(angleToRad), -1, 1);
+            float sin = MathHelper.clamp((float) Math.sin(angleToRad), -1f, 1f);
+            float cos = MathHelper.clamp((float) Math.cos(angleToRad), -1f, 1f);
 
             mc.player.input.movementForward = Math.round(sin);
             mc.player.input.movementSideways = Math.round(cos);

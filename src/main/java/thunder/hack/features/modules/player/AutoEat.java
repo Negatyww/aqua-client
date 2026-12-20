@@ -1,7 +1,6 @@
 package thunder.hack.features.modules.player;
 
 import baritone.api.BaritoneAPI;
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -76,7 +75,7 @@ public class AutoEat extends Module {
     public boolean switchToFood() {
         for (int i = 0; i < 9; i++) {
             ItemStack stack = mc.player.getInventory().getStack(i);
-            if (stack.getComponents().contains(DataComponentTypes.FOOD)) {
+            if (stack.getItem().isFood()) {
                 if (!gapple.getValue() && (stack.getItem() == Items.GOLDEN_APPLE || stack.getItem() == Items.ENCHANTED_GOLDEN_APPLE))
                     continue;
                 if (!chorus.getValue() && (stack.getItem() == Items.CHORUS_FRUIT))
@@ -101,7 +100,7 @@ public class AutoEat extends Module {
         ItemStack stack = hand == Hand.MAIN_HAND ? mc.player.getMainHandStack() : mc.player.getOffHandStack();
 
         Item item = stack.getItem();
-        return stack.getComponents().contains(DataComponentTypes.FOOD)
+        return stack.getItem().isFood()
                 && (gapple.getValue() || (item != Items.GOLDEN_APPLE && item != Items.ENCHANTED_GOLDEN_APPLE))
                 && (chorus.getValue() || item != Items.CHORUS_FRUIT)
                 && (rottenFlesh.getValue() || item != Items.ROTTEN_FLESH)

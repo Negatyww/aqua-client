@@ -12,11 +12,11 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.scoreboard.ReadableScoreboardScore;
-import net.minecraft.scoreboard.ScoreboardDisplaySlot;
+import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.scoreboard.number.StyledNumberFormat;
+import net.minecraft.scoreboard.ScoreboardPlayerScore;
 import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import net.minecraft.util.Identifier;
 import org.lwjgl.opengl.GL40C;
@@ -183,7 +183,7 @@ public class TargetHud extends HudElement {
         Render2DEngine.drawRect(context.getMatrices(), getPosX() + 50, getPosY() + 30, MathUtility.clamp((int) (60 * (health / target.getMaxHealth())), 0, 60), 10, color.getValue().getColorObject().brighter().brighter().brighter());
 
         if (target instanceof PlayerEntity) {
-            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTextures().texture());
+            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTexture());
         } else {
             RenderSystem.setShaderTexture(0, mc.getEntityRenderDispatcher().getRenderer(target).getTexture(target));
         }
@@ -221,7 +221,7 @@ public class TargetHud extends HudElement {
 
         // Бошка
         if (target instanceof PlayerEntity) {
-            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTextures().texture());
+            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTexture());
         } else {
             RenderSystem.setShaderTexture(0, mc.getEntityRenderDispatcher().getRenderer(target).getTexture(target));
         }
@@ -300,7 +300,7 @@ public class TargetHud extends HudElement {
 
         // Бошка
         if (target instanceof PlayerEntity) {
-            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTextures().texture());
+            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTexture());
         } else {
             RenderSystem.setShaderTexture(0, mc.getEntityRenderDispatcher().getRenderer(target).getTexture(target));
         }
@@ -432,7 +432,7 @@ public class TargetHud extends HudElement {
         headAnimation.setValue(hurtPercent2);
 
         if (target instanceof PlayerEntity) {
-            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTextures().texture());
+            RenderSystem.setShaderTexture(0, ((AbstractClientPlayerEntity) target).getSkinTexture());
         } else {
             RenderSystem.setShaderTexture(0, mc.getEntityRenderDispatcher().getRenderer(target).getTexture(target));
         }
@@ -520,8 +520,8 @@ public class TargetHud extends HudElement {
     private void drawPotionEffect(MatrixStack ms, PlayerEntity entity) {
         StringBuilder finalString = new StringBuilder();
         for (StatusEffectInstance potionEffect : entity.getStatusEffects()) {
-            StatusEffect potion = potionEffect.getEffectType().value();
-            if ((potion != StatusEffects.REGENERATION.value()) && (potion != StatusEffects.SPEED.value()) && (potion != StatusEffects.STRENGTH.value()) && (potion != StatusEffects.WEAKNESS.value())) {
+            StatusEffect potion = potionEffect.getEffectType();
+            if ((potion != StatusEffects.REGENERATION) && (potion != StatusEffects.SPEED) && (potion != StatusEffects.STRENGTH) && (potion != StatusEffects.WEAKNESS)) {
                 continue;
             }
             boolean potRanOut = (double) potionEffect.getDuration() != 0.0;
@@ -536,12 +536,15 @@ public class TargetHud extends HudElement {
         if (target instanceof PlayerEntity ent && (mc.getNetworkHandler() != null && mc.getNetworkHandler().getServerInfo() != null && mc.getNetworkHandler().getServerInfo().address.contains("funtime") || funTimeHP.getValue())) {
             ScoreboardObjective scoreBoard = null;
             String resolvedHp = "";
-            if ((ent.getScoreboard()).getObjectiveForSlot(ScoreboardDisplaySlot.BELOW_NAME) != null) {
-                scoreBoard = (ent.getScoreboard()).getObjectiveForSlot(ScoreboardDisplaySlot.BELOW_NAME);
+            Scoreboard scoreboard = ent.getWorld().getScoreboard();
+            if (scoreboard.getObjectiveForSlot(Scoreboard.BELOW_NAME_DISPLAY_SLOT_ID) != null) {
+                scoreBoard = scoreboard.getObjectiveForSlot(Scoreboard.BELOW_NAME_DISPLAY_SLOT_ID);
                 if (scoreBoard != null) {
-                    ReadableScoreboardScore readableScoreboardScore = ent.getScoreboard().getScore(ent, scoreBoard);
-                    MutableText text2 = ReadableScoreboardScore.getFormattedScore(readableScoreboardScore, scoreBoard.getNumberFormatOr(StyledNumberFormat.EMPTY));
-                    resolvedHp = text2.getString();
+                    ScoreboardPlayerScore playerScore = scoreboard.getPlayerScore(ent.getName().getString(), scoreBoard);
+                    if (playerScore != null) {
+                        MutableText text2 = Text.literal(String.valueOf(playerScore.getScore()));
+                        resolvedHp = text2.getString();
+                    }
                 }
             }
             float numValue = 0;
@@ -560,12 +563,12 @@ public class TargetHud extends HudElement {
     }
 
     public static String getPotionName(StatusEffect p) {
-        if (p == StatusEffects.REGENERATION.value()) return "Reg";
-        else if (p == StatusEffects.STRENGTH.value()) return "Str";
-        else if (p == StatusEffects.SPEED.value()) return "Spd";
-        else if (p == StatusEffects.HASTE.value()) return "H";
-        else if (p == StatusEffects.WEAKNESS.value()) return "W";
-        else if (p == StatusEffects.RESISTANCE.value()) return "Res";
+        if (p == StatusEffects.REGENERATION) return "Reg";
+        else if (p == StatusEffects.STRENGTH) return "Str";
+        else if (p == StatusEffects.SPEED) return "Spd";
+        else if (p == StatusEffects.HASTE) return "H";
+        else if (p == StatusEffects.WEAKNESS) return "W";
+        else if (p == StatusEffects.RESISTANCE) return "Res";
         return "pon";
     }
 

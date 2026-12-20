@@ -1,7 +1,7 @@
 package thunder.hack.injection;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.client.item.TooltipContext;
+import net.minecraft.world.BlockView;
 import thunder.hack.core.manager.client.ModuleManager;
 import thunder.hack.features.modules.render.Tooltips;
 import net.minecraft.block.ShulkerBoxBlock;
@@ -17,7 +17,7 @@ import java.util.List;
 @Mixin(ShulkerBoxBlock.class)
 public class MixinShulkerBoxBlock {
     @Inject(method = "appendTooltip", at = @At("HEAD"), cancellable = true)
-    private void onAppendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType options, CallbackInfo ci) {
+    private void onAppendTooltip(ItemStack stack, BlockView world, List<Text> tooltip, TooltipContext context, CallbackInfo ci) {
         if (ModuleManager.tooltips == null) return;
         if (Tooltips.storage.getValue()) ci.cancel();
     }

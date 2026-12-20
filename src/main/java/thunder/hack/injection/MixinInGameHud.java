@@ -1,7 +1,6 @@
 package thunder.hack.injection;
 
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.entity.Entity;
 import net.minecraft.scoreboard.ScoreboardObjective;
 import thunder.hack.core.Managers;
@@ -21,7 +20,7 @@ import static thunder.hack.core.manager.IManager.mc;
 public abstract class MixinInGameHud {
 
     @Inject(at = @At(value = "HEAD"), method = "render")
-    public void renderHook(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+    public void renderHook(DrawContext context, float tickDelta, CallbackInfo ci) {
         if(Module.fullNullCheck()) return;
         Managers.MODULE.onRender2D(context);
         Managers.NOTIFICATION.onRender2D(context);
@@ -35,13 +34,13 @@ public abstract class MixinInGameHud {
     }
 
     @Inject(at = @At(value = "HEAD"), method = "renderHotbar", cancellable = true)
-    public void renderHotbarCustom(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+    public void renderHotbarCustom(float tickDelta, DrawContext context, CallbackInfo ci) {
         if (mc != null && mc.currentScreen instanceof WindowsScreen)
             ci.cancel();
 
         if (ModuleManager.hotbar.isEnabled()) {
             ci.cancel();
-            Hotbar.renderHotBarItems(tickCounter.getTickDelta(true), context);
+            Hotbar.renderHotBarItems(tickDelta, context);
         }
     }
 
@@ -53,7 +52,7 @@ public abstract class MixinInGameHud {
     }
 
     @Inject(at = @At(value = "HEAD"), method = "renderStatusEffectOverlay", cancellable = true)
-    public void renderStatusEffectOverlayHook(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+    public void renderStatusEffectOverlayHook(DrawContext context, CallbackInfo ci) {
         if (ModuleManager.potionHud.isEnabled() || (ModuleManager.legacyHud.isEnabled() && ModuleManager.legacyHud.potions.getValue())) {
             ci.cancel();
         }
@@ -90,7 +89,7 @@ public abstract class MixinInGameHud {
     }
 
     @Inject(method = "renderCrosshair", at = @At(value = "HEAD"), cancellable = true)
-    public void renderCrosshair(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+    public void renderCrosshair(DrawContext context, CallbackInfo ci) {
         if (ModuleManager.crosshair.isEnabled())
             ci.cancel();
     }

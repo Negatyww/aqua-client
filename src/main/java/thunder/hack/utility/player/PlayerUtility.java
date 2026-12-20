@@ -1,7 +1,6 @@
 package thunder.hack.utility.player;
 
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.Vec2f;
@@ -32,8 +31,8 @@ public final class PlayerUtility {
     public static boolean isEating() {
         if (mc.player == null) return false;
 
-        return (mc.player.getMainHandStack().getComponents().contains(DataComponentTypes.FOOD)
-                || mc.player.getOffHandStack().getComponents().contains(DataComponentTypes.FOOD))
+        return (mc.player.getMainHandStack().getItem().isFood()
+                || mc.player.getOffHandStack().getItem().isFood())
                 && mc.player.isUsingItem();
     }
 

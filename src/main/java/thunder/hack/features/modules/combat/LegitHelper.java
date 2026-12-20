@@ -2,12 +2,14 @@ package thunder.hack.features.modules.combat;
 
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.Blocks;
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.decoration.EndCrystalEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
 import net.minecraft.network.packet.c2s.play.*;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
@@ -64,9 +66,6 @@ public class LegitHelper extends Module {
     private final Setting<BooleanSettingGroup> shieldBreaker = new Setting<>("ShieldBreaker", new BooleanSettingGroup(false));
     private final Setting<Integer> breakerDelay = new Setting<>("BreakerDelay", 50, 5, 250).addToGroup(shieldBreaker);
     private final Setting<Boolean> swapBack = new Setting<>("SwapBack", true).addToGroup(shieldBreaker);
-
-    private final Setting<BooleanSettingGroup> windBoostJump = new Setting<>("WindBoostJump", new BooleanSettingGroup(true));
-    private final Setting<Bind> windBoostBind = new Setting<>("WindBoostBind", new Bind(GLFW.GLFW_KEY_I, false, false)).addToGroup(windBoostJump);
 
     private final Setting<BooleanSettingGroup> crossBow = new Setting<>("CrossBow", new BooleanSettingGroup(true));
     private final Setting<Bind> crossBowBind = new Setting<>("CrossBowBind", new Bind(GLFW.GLFW_KEY_O, false, false)).addToGroup(crossBow);
@@ -189,10 +188,10 @@ public class LegitHelper extends Module {
             }
 
         if (crossBow.getValue().isEnabled() && isKeyPressed(crossBowBind) && cbtimer.every(300)) {
-            SearchInvResult result = InventoryUtility.findInHotBar(i -> i.getItem() == Items.CROSSBOW && i.get(DataComponentTypes.CHARGED_PROJECTILES) != null && !i.get(DataComponentTypes.CHARGED_PROJECTILES).isEmpty());
+            SearchInvResult result = InventoryUtility.findInHotBar(i -> i.getItem() == Items.CROSSBOW && hasChargedProjectiles(i));
             if (result.found()) {
                 InventoryUtility.saveAndSwitchTo(result.slot());
-                InteractionUtility.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+                InteractionUtility.sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
                 if (cbswapBack.getValue())
                     InventoryUtility.returnSlot();
             }
@@ -267,16 +266,12 @@ public class LegitHelper extends Module {
             rotationVec = null;
         }
 
-        if (isKeyPressed(windBoostBind) && mc.player.isOnGround()) {
-            SearchInvResult result = InventoryUtility.findItemInHotBar(Items.WIND_CHARGE);
-            if (result.found()) {
-                mc.player.setPitch(90);
-                mc.player.jump();
-                InventoryUtility.saveAndSwitchTo(result.slot());
-                mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
-                InventoryUtility.returnSlot();
-            }
-        }
+    }
+
+    private static boolean hasChargedProjectiles(ItemStack stack) {
+        NbtCompound nbt = stack.getNbt();
+        return nbt != null && nbt.contains("ChargedProjectiles", NbtElement.LIST_TYPE)
+                && !nbt.getList("ChargedProjectiles", NbtElement.COMPOUND_TYPE).isEmpty();
     }
 
     private BlockPos calcTrajectory(float yaw) {

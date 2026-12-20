@@ -1,6 +1,5 @@
 package thunder.hack.injection;
 
-import net.minecraft.component.type.FoodComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.MovementType;
 import net.minecraft.entity.player.PlayerEntity;
@@ -104,7 +103,7 @@ public class MixinPlayerEntity {
     }
 
     @Inject(method = "eatFood", at = @At("RETURN"))
-    public void eatFoodHook(World world, ItemStack stack, FoodComponent foodComponent, CallbackInfoReturnable<ItemStack> cir) {
+    public void eatFoodHook(World world, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
         ThunderHack.EVENT_BUS.post(new EventEatFood(cir.getReturnValue()));
     }
 
@@ -114,27 +113,6 @@ public class MixinPlayerEntity {
             cir.setReturnValue(false);
     }
 
-    @Inject(method = "getBlockInteractionRange", at = @At("HEAD"), cancellable = true)
-    public void getBlockInteractionRangeHook(CallbackInfoReturnable<Double> cir) {
-        if (ModuleManager.reach.isEnabled()) {
-            if (ModuleManager.reach.Creative.getValue() && mc.player.isCreative()) {
-                cir.setReturnValue((double) ModuleManager.reach.creativeBlocksRange.getValue());
-            }
-            else {
-                cir.setReturnValue((double) ModuleManager.reach.blocksRange.getValue());
-            }
-        }
-    }
-
-    @Inject(method = "getEntityInteractionRange", at = @At("HEAD"), cancellable = true)
-    public void getEntityInteractionRangeHook(CallbackInfoReturnable<Double> cir) {
-        if (ModuleManager.reach.isEnabled()) {
-            if (ModuleManager.reach.Creative.getValue() && mc.player.isCreative()) {
-                cir.setReturnValue((double) ModuleManager.reach.creativeEntityRange.getValue());
-            }
-            else {
-                cir.setReturnValue((double) ModuleManager.reach.entityRange.getValue());
-            }
-        }
-    }
+    // 1.20.1 has no getBlockInteractionRange/getEntityInteractionRange on PlayerEntity;
+    // reach is handled by ClientPlayerInteractionManager#getReachDistance (see MixinClientPlayerInteractionManager)
 }

@@ -10,7 +10,7 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Formatting;
-import net.minecraft.util.StringHelper;
+import net.minecraft.SharedConstants;
 import org.lwjgl.glfw.GLFW;
 import thunder.hack.core.Managers;
 import thunder.hack.gui.clickui.ClickGUI;
@@ -69,7 +69,8 @@ public class ItemSelectWindow extends WindowBase {
 
         int tabColor1 = allTab ? new Color(0xD5D5D5).getRGB() : Color.GRAY.getRGB();
         int tabColor2 = allTab ? Color.GRAY.getRGB() : new Color(0xBDBDBD).getRGB();
-        BufferBuilder bufferBuilder = Tessellator.getInstance().begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+        BufferBuilder bufferBuilder = Tessellator.getInstance().getBuffer();
+        bufferBuilder.begin(VertexFormat.DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
         bufferBuilder.vertex(getX() + 1.5f, getY() + 29, 0f).color(Color.DARK_GRAY.getRGB());
         bufferBuilder.vertex(getX() + 8, getY() + 29, 0f).color(tabColor1);
         bufferBuilder.vertex(getX() + 8, getY() + 19, 0f).color(tabColor1);
@@ -200,7 +201,7 @@ public class ItemSelectWindow extends WindowBase {
 
     @Override
     public void charTyped(char key, int keyCode) {
-        if (StringHelper.isValidChar(key) && listening) {
+        if (SharedConstants.isValidChar(key) && listening) {
             search = search + key;
             refreshAllItems();
         }

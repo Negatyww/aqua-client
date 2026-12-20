@@ -9,9 +9,6 @@ import net.minecraft.block.entity.MobSpawnerBlockEntity;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.render.DiffuseLighting;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ContainerComponent;
-import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
@@ -22,17 +19,20 @@ import net.minecraft.entity.passive.HorseEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
+import net.minecraft.inventory.Inventories;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.scoreboard.ReadableScoreboardScore;
-import net.minecraft.scoreboard.ScoreboardDisplaySlot;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.scoreboard.number.StyledNumberFormat;
+import net.minecraft.scoreboard.ScoreboardPlayerScore;
 import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
@@ -60,7 +60,7 @@ import java.util.List;
 import java.util.*;
 
 public class NameTags extends Module {
-    private final Map<RegistryKey<Enchantment>, String> encMap = new HashMap<>();
+    private final Map<Enchantment, String> encMap = new HashMap<>();
 
     public NameTags() {
         super("NameTags", Category.RENDER);
@@ -205,15 +205,15 @@ public class NameTags extends Module {
 
                         float enchantmentY = 0;
 
-                        ItemEnchantmentsComponent enchants = EnchantmentHelper.getEnchantments(armorComponent);
+                        Map<Enchantment, Integer> enchants = EnchantmentHelper.get(armorComponent);
 
 
                         if (enchantss.getValue()) {
                             if (!onlyHands.getValue() || (armorComponent == ent.getOffHandStack() || armorComponent == ent.getMainHandStack())) {
-                                for (RegistryKey<Enchantment> enchantment : encMap.keySet()) {
-                                    if (enchants.getEnchantments().contains(mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(enchantment).get())) {
+                                for (Enchantment enchantment : encMap.keySet()) {
+                                    if (enchants.containsKey(enchantment)) {
                                         String id = encMap.get(enchantment);
-                                        int level = enchants.getLevel(mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(enchantment).get());
+                                        int level = enchants.get(enchantment);
                                         String encName = id + level;
 
                                         if (font.getValue() == Font.Fancy) {
@@ -322,12 +322,14 @@ public class NameTags extends Module {
                     position.y = Math.min(vector.y, position.y);
                     position.z = Math.max(vector.x, position.z);
                 }
-                if (spawner.getLogic() == null || spawner.getLogic().getRenderedEntity(mc.world, spawner.getPos()) == null)
+                Entity renderedEntity = spawner.getLogic().getRenderedEntity(mc.world, mc.world.random, spawner.getPos());
+                if (renderedEntity == null)
                     continue;
-                String final_string = spawner.getLogic().getRenderedEntity(mc.world, spawner.getPos()).getName().getString() + " " + String.format("%.1f", ((float) spawner.getLogic().spawnDelay / 20f)) + "s";
+                int spawnDelay = spawner.getLogic().writeNbt(new NbtCompound()).getShort("Delay");
+                String final_string = renderedEntity.getName().getString() + " " + String.format("%.1f", (spawnDelay / 20f)) + "s";
 
-                if (spawner.getLogic().getRotation() == spawner.getLogic().getLastRotation() && spawner.getLogic().getRotation() == 0f && (float) spawner.getLogic().spawnDelay / 20f == 1f)
-                    final_string = spawner.getLogic().getRenderedEntity(mc.world, spawner.getPos()).getName().getString() + " loot!";
+                if (spawner.getLogic().getRotation() == spawner.getLogic().getLastRotation() && spawner.getLogic().getRotation() == 0f && spawnDelay / 20f == 1f)
+                    final_string = renderedEntity.getName().getString() + " loot!";
 
 
                 if (position != null) {
@@ -452,12 +454,15 @@ public class NameTags extends Module {
         if ((mc.getNetworkHandler() != null && mc.getNetworkHandler().getServerInfo() != null && mc.getNetworkHandler().getServerInfo().address.contains("funtime") || funtimeHp.getValue())) {
             ScoreboardObjective scoreBoard = null;
             String resolvedHp = "";
-            if ((ent.getScoreboard()).getObjectiveForSlot(ScoreboardDisplaySlot.BELOW_NAME) != null) {
-                scoreBoard = (ent.getScoreboard()).getObjectiveForSlot(ScoreboardDisplaySlot.BELOW_NAME);
+            Scoreboard scoreboard = ent.getWorld().getScoreboard();
+            if (scoreboard.getObjectiveForSlot(Scoreboard.BELOW_NAME_DISPLAY_SLOT_ID) != null) {
+                scoreBoard = scoreboard.getObjectiveForSlot(Scoreboard.BELOW_NAME_DISPLAY_SLOT_ID);
                 if (scoreBoard != null) {
-                    ReadableScoreboardScore readableScoreboardScore = ent.getScoreboard().getScore(ent, scoreBoard);
-                    MutableText text2 = ReadableScoreboardScore.getFormattedScore(readableScoreboardScore, scoreBoard.getNumberFormatOr(StyledNumberFormat.EMPTY));
-                    resolvedHp = text2.getString();
+                    ScoreboardPlayerScore playerScore = scoreboard.getPlayerScore(ent.getName().getString(), scoreBoard);
+                    if (playerScore != null) {
+                        MutableText text2 = Text.literal(String.valueOf(playerScore.getScore()));
+                        resolvedHp = text2.getString();
+                    }
                 }
             }
             float numValue = 0;
@@ -516,22 +521,22 @@ public class NameTags extends Module {
                     Render2DEngine.drawRect(context.getMatrices(), x, 0, 7, 3, getHealthColor2(player.getHealth() + player.getAbsorptionAmount()));
                 }
             }
-        } else context.drawGuiTexture(type.getTexture(half), x, 0, 9, 9);
+        } else context.drawTexture(HeartType.ICONS, x, 0, type.getU(half), 0, 9, 9, 256, 256);
     }
 
     private enum HeartType {
-        CONTAINER(Identifier.of("hud/heart/container"), Identifier.of("hud/heart/container")), NORMAL(Identifier.of("hud/heart/full"), Identifier.of("hud/heart/half")), ABSORBING(Identifier.of("hud/heart/absorbing_full"), Identifier.of("hud/heart/absorbing_half"));
+        CONTAINER(16), NORMAL(52), ABSORBING(160);
 
-        private final Identifier fullTexture;
-        private final Identifier halfTexture;
+        private static final Identifier ICONS = new Identifier("textures/gui/icons.png");
 
-        HeartType(Identifier fullTexture, Identifier halfTexture) {
-            this.fullTexture = fullTexture;
-            this.halfTexture = halfTexture;
+        private final int u;
+
+        HeartType(int u) {
+            this.u = u;
         }
 
-        public Identifier getTexture(boolean half) {
-            return half ? halfTexture : fullTexture;
+        public int getU(boolean half) {
+            return u + (half ? 9 : 0);
         }
     }
 
@@ -590,26 +595,32 @@ public class NameTags extends Module {
 
     public boolean renderShulkerToolTip(DrawContext context, int offsetX, int offsetY, ItemStack stack) {
         try {
-            ContainerComponent compoundTag = stack.get(DataComponentTypes.CONTAINER);
-            if (compoundTag == null) return false;
+            NbtCompound blockEntityTag = stack.getSubNbt("BlockEntityTag");
+            if (blockEntityTag == null) return false;
 
             float[] colors = new float[]{1F, 1F, 1F};
             Item focusedItem = stack.getItem();
             if (focusedItem instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock) {
                 try {
-                    Color c = new Color(Objects.requireNonNull(ShulkerBoxBlock.getColor(stack.getItem())).getEntityColor());
-                    colors = new float[]{c.getRed() / 255f, c.getGreen() / 255f, c.getRed() / 255f, c.getAlpha() / 255f};
+                    float[] c = Objects.requireNonNull(ShulkerBoxBlock.getColor(stack.getItem())).getColorComponents();
+                    colors = new float[]{c[0], c[1], c[2], 1F};
                 } catch (NullPointerException npe) {
                     colors = new float[]{1F, 1F, 1F};
                 }
             } else {
                 return false;
             }
-            draw(context, compoundTag.stream().toList(), offsetX, offsetY, colors);
+            draw(context, getContainerItems(blockEntityTag), offsetX, offsetY, colors);
         } catch (Exception ignore) {
             return false;
         }
         return true;
+    }
+
+    private static List<ItemStack> getContainerItems(NbtCompound blockEntityTag) {
+        DefaultedList<ItemStack> stacks = DefaultedList.ofSize(27, ItemStack.EMPTY);
+        Inventories.readNbt(blockEntityTag, stacks);
+        return stacks.stream().filter(itemStack -> !itemStack.isEmpty()).toList();
     }
 
     private void draw(DrawContext context, List<ItemStack> itemStacks, int offsetX, int offsetY, float[] colors) {

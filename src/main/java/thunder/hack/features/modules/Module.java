@@ -277,7 +277,7 @@ public abstract class Module {
         if (mc.isOnThread()) {
             mc.player.sendMessage(Text.of(CommandManager.getClientMessage() + " " + Formatting.GRAY + "[" + Formatting.DARK_PURPLE + getDisplayName() + Formatting.GRAY + "] " + message));
         } else {
-            mc.executeSync(() ->
+            mc.execute(() ->
                 mc.player.sendMessage(Text.of(CommandManager.getClientMessage() + " " + Formatting.GRAY + "[" + Formatting.DARK_PURPLE + getDisplayName() + Formatting.GRAY + "] " + message))
             );
         }
@@ -299,7 +299,7 @@ public abstract class Module {
         if (mc.isOnThread()) {
             mc.player.sendMessage(Text.of(CommandManager.getClientMessage() + " " + Formatting.GRAY + "[" + Formatting.DARK_PURPLE + getDisplayName() + Formatting.GRAY + "] [\uD83D\uDD27] " + message));
         } else {
-            mc.executeSync(() -> {
+            mc.execute(() -> {
                 mc.player.sendMessage(Text.of(CommandManager.getClientMessage() + " " + Formatting.GRAY + "[" + Formatting.DARK_PURPLE + getDisplayName() + Formatting.GRAY + "] [\uD83D\uDD27] " + message));
             });
         }

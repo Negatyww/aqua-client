@@ -15,7 +15,6 @@ import net.minecraft.network.ClientConnection;
 import net.minecraft.network.listener.PacketListener;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.NetworkSide;
-import net.minecraft.network.handler.PacketSizeLogger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -98,9 +97,9 @@ public class MixinClientConnection {
 
     // Thanks to Meteor
     @Inject(method = "addHandlers", at = @At("RETURN"))
-    private static void addHandlersHook(ChannelPipeline pipeline, NetworkSide side, boolean local, PacketSizeLogger packetSizeLogger, CallbackInfo ci) {
+    private static void addHandlersHook(ChannelPipeline pipeline, NetworkSide side, CallbackInfo ci) {
         ProxyManager.ThProxy proxy = Managers.PROXY.getActiveProxy();
-        if (proxy != null && side == NetworkSide.CLIENTBOUND && !local)
+        if (proxy != null && side == NetworkSide.CLIENTBOUND)
             pipeline.addFirst(new Socks5ProxyHandler(new InetSocketAddress(proxy.getIp(), proxy.getPort()), proxy.getL(), proxy.getP()));
     }
 }

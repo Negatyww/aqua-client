@@ -185,7 +185,7 @@ public class StaffBoard extends HudElement {
 
         for (PlayerListEntry ple : mc.getNetworkHandler().getPlayerList())
             if (n.contains(ple.getProfile().getName())) {
-                id = ple.getSkinTextures().texture();
+                id = ple.getSkinTexture();
                 if (!skinMap.containsKey(n))
                     skinMap.put(n, id);
                 break;

@@ -157,7 +157,7 @@ public final class SpeedMine extends Module {
         if (!alreadyActing(event.getBlockPos())) {
             if (!doubleMine.getValue() || actions.size() >= 2) {
                 if (!actions.isEmpty())
-                    actions.removeFirst().cancel();
+                    actions.remove(0).cancel();
             }
 
             actions.add(new MineAction(event.getBlockPos(), event.getEnumFacing()));
@@ -222,7 +222,7 @@ public final class SpeedMine extends Module {
             int slot = getTool(position);
             if (slot != -1) {
                 ItemStack itemstack = mc.player.getInventory().getStack(slot);
-                int efficiencyModifier = EnchantmentHelper.getLevel(mc.world.getRegistryManager().get(Enchantments.EFFICIENCY.getRegistryRef()).getEntry(Enchantments.EFFICIENCY).get(), itemstack);
+                int efficiencyModifier = EnchantmentHelper.getLevel(Enchantments.EFFICIENCY, itemstack);
                 if (efficiencyModifier > 0 && !itemstack.isEmpty()) {
                     digSpeed += (float) (StrictMath.pow(efficiencyModifier, 2) + 1);
                 }
@@ -237,8 +237,8 @@ public final class SpeedMine extends Module {
             digSpeed *= (float) Math.pow(0.3f, Objects.requireNonNull(mc.player.getStatusEffect(StatusEffects.MINING_FATIGUE)).getAmplifier() + 1);
 
 
-        if (mc.player.isSubmergedInWater())
-            digSpeed *= (float) mc.player.getAttributeInstance(EntityAttributes.PLAYER_SUBMERGED_MINING_SPEED).getValue();
+        if (mc.player.isSubmergedInWater() && !EnchantmentHelper.hasAquaAffinity(mc.player))
+            digSpeed /= 5;
 
         if (!mc.player.isOnGround() && ModuleManager.freeCam.isDisabled())
             digSpeed /= 5;
@@ -262,7 +262,7 @@ public final class SpeedMine extends Module {
                 if (!(stack.getMaxDamage() - stack.getDamage() > 10))
                     continue;
 
-                final float digSpeed = EnchantmentHelper.getLevel(mc.world.getRegistryManager().get(Enchantments.PROTECTION.getRegistryRef()).getEntry(Enchantments.EFFICIENCY).get(), stack);
+                final float digSpeed = EnchantmentHelper.getLevel(Enchantments.EFFICIENCY, stack);
                 final float destroySpeed = stack.getMiningSpeedMultiplier(mc.world.getBlockState(pos));
 
                 if (digSpeed + destroySpeed > currentFastest) {

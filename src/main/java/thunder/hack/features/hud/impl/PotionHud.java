@@ -36,7 +36,7 @@ public class PotionHud extends HudElement {
         /*
         Render2DEngine.addWindow(context.getMatrices(), getPosX(), getPosY(), getPosX() + hAnimation, getPosY() + vAnimation, 1f);
         for (StatusEffectInstance potionEffect : effects) {
-            StatusEffect potion = potionEffect.getEffectType().value();
+            StatusEffect potion = potionEffect.getEffectType();
             String power = "";
             switch (potionEffect.getAmplifier()) {
                 case 0 -> power = "I";
@@ -49,7 +49,7 @@ public class PotionHud extends HudElement {
             String s = potion.getName().getString() + " " + power;
             String s2 = getDuration(potionEffect) + "";
 
-            Color c = new Color(potionEffect.getEffectType().value().getColor());
+            Color c = new Color(potionEffect.getEffectType().getColor());
             FontRenderers.sf_bold_mini.drawString(context.getMatrices(), s + "  " + s2, getPosX() + 5, getPosY() + 20 + y_offset, colored.getValue() ? c.getRGB() : HudEditor.textColor.getValue().getColor());
             y_offset += 10;
         }*/
@@ -62,7 +62,7 @@ public class PotionHud extends HudElement {
 
         float pointerX = 0;
         for (StatusEffectInstance potionEffect : mc.player.getStatusEffects()) {
-            StatusEffect potion = potionEffect.getEffectType().value();
+            StatusEffect potion = potionEffect.getEffectType();
 
             if (y_offset1 == 0)
                 y_offset1 += 4;
@@ -103,7 +103,7 @@ public class PotionHud extends HudElement {
         Render2DEngine.addWindow(context.getMatrices(), getPosX(), getPosY(), getPosX() + hAnimation, getPosY() + vAnimation, 1f);
         int y_offset = 0;
         for (StatusEffectInstance potionEffect : mc.player.getStatusEffects()) {
-            StatusEffect potion = potionEffect.getEffectType().value();
+            StatusEffect potion = potionEffect.getEffectType();
 
             float px = getPosX() + (max_width - pointerX - 10);
 

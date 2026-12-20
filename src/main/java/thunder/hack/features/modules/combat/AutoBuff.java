@@ -1,8 +1,6 @@
 package thunder.hack.features.modules.combat;
 
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -10,7 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.SplashPotionItem;
 import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
-import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.potion.PotionUtil;
 import net.minecraft.util.Hand;
 import thunder.hack.core.manager.client.ModuleManager;
 import thunder.hack.events.impl.EventAfterRotate;
@@ -53,9 +51,7 @@ public final class AutoBuff extends Module {
         if (stack == null) return false;
 
         if (stack.getItem() instanceof SplashPotionItem) {
-            PotionContentsComponent potionContentsComponent = stack.getOrDefault(DataComponentTypes.POTION_CONTENTS, PotionContentsComponent.DEFAULT);
-
-            RegistryEntry<StatusEffect> id = null;
+            StatusEffect id = null;
 
             switch (potion) {
                 case STRENGTH -> id = StatusEffects.STRENGTH;
@@ -65,7 +61,7 @@ public final class AutoBuff extends Module {
                 case REGEN -> id = StatusEffects.REGENERATION;
             }
 
-            for (StatusEffectInstance effect : potionContentsComponent.getEffects()) {
+            for (StatusEffectInstance effect : PotionUtil.getPotionEffects(stack)) {
                 if (effect.getEffectType() == id) return true;
             }
         }
@@ -116,7 +112,7 @@ public final class AutoBuff extends Module {
     public void throwPotion(Potions potion) {
         if (pauseAura.getValue()) ModuleManager.aura.pause();
         sendPacket(new UpdateSelectedSlotC2SPacket(getPotionSlot(potion)));
-        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id, mc.player.getYaw(), mc.player.getPitch()));
+        sendSequencedPacket(id -> new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, id));
     }
 
     public enum Potions {

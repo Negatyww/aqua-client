@@ -10,17 +10,17 @@ import net.minecraft.client.gui.screen.ingame.ScreenHandlerProvider;
 import net.minecraft.client.render.DiffuseLighting;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ContainerComponent;
-import net.minecraft.component.type.MapIdComponent;
+import net.minecraft.inventory.Inventories;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.*;
 import net.minecraft.item.map.MapState;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.ShulkerBoxScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.text.Text;
+import net.minecraft.util.collection.DefaultedList;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
@@ -161,25 +161,32 @@ public abstract class MixinHandledScreen<T extends ScreenHandler> extends Screen
 
     public boolean renderShulkerToolTip(DrawContext context, int offsetX, int offsetY, int mouseX, int mouseY, ItemStack stack) {
         try {
-            ContainerComponent compoundTag = stack.get(DataComponentTypes.CONTAINER);
-            if (compoundTag == null)
+            NbtCompound blockEntityTag = stack.getSubNbt("BlockEntityTag");
+            if (blockEntityTag == null)
                 return false;
 
             float[] colors = new float[]{1F, 1F, 1F};
             Item focusedItem = stack.getItem();
             if (focusedItem instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock) {
                 try {
-                    Color c = new Color(Objects.requireNonNull(ShulkerBoxBlock.getColor(stack.getItem())).getEntityColor());
-                    colors = new float[]{c.getRed() / 255f, c.getGreen() / 255f, c.getRed() / 255f, c.getAlpha() / 255f};
+                    float[] c = Objects.requireNonNull(ShulkerBoxBlock.getColor(stack.getItem())).getColorComponents();
+                    colors = new float[]{c[0], c[1], c[2], 1F};
                 } catch (NullPointerException npe) {
                     colors = new float[]{1F, 1F, 1F};
                 }
             }
-            draw(context, compoundTag.stream().toList(), offsetX, offsetY, mouseX, mouseY, colors);
+            draw(context, getContainerItems(blockEntityTag), offsetX, offsetY, mouseX, mouseY, colors);
         } catch (Exception ignore) {
             return false;
         }
         return true;
+    }
+
+    @Unique
+    private static List<ItemStack> getContainerItems(NbtCompound blockEntityTag) {
+        DefaultedList<ItemStack> stacks = DefaultedList.ofSize(27, ItemStack.EMPTY);
+        Inventories.readNbt(blockEntityTag, stacks);
+        return stacks.stream().filter(itemStack -> !itemStack.isEmpty()).toList();
     }
 
     @Inject(method = "drawMouseoverTooltip", at = @At("HEAD"), cancellable = true)
@@ -251,7 +258,9 @@ public abstract class MixinHandledScreen<T extends ScreenHandler> extends Screen
             context.getMatrices().translate(x1, y1, z);
             context.getMatrices().scale((float) scale, (float) scale, 0);
             VertexConsumerProvider.Immediate consumer = client.getBufferBuilders().getEntityVertexConsumers();
-            client.gameRenderer.getMapRenderer().draw(context.getMatrices(), consumer, (MapIdComponent) stack.get(DataComponentTypes.MAP_ID), mapState, false, 0xF000F0);
+            Integer mapId = FilledMapItem.getMapId(stack);
+            if (mapId != null)
+                client.gameRenderer.getMapRenderer().draw(context.getMatrices(), consumer, mapId, mapState, false, 0xF000F0);
         }
         context.getMatrices().pop();
     }
@@ -265,10 +274,11 @@ public abstract class MixinHandledScreen<T extends ScreenHandler> extends Screen
             if (hasItems(itemStack) && Tooltips.middleClickOpen.getValue()) {
 
                 Arrays.fill(ITEMS, ItemStack.EMPTY);
-                ContainerComponent nbt = itemStack.get(DataComponentTypes.CONTAINER);
+                NbtCompound blockEntityTag = itemStack.getSubNbt("BlockEntityTag");
 
-                if (nbt != null) {
-                    List<ItemStack> list = nbt.stream().toList();
+                if (blockEntityTag != null) {
+                    DefaultedList<ItemStack> list = DefaultedList.ofSize(ITEMS.length, ItemStack.EMPTY);
+                    Inventories.readNbt(blockEntityTag, list);
                     for (int i = 0; i < list.size(); i++)
                         ITEMS[i] = list.get(i);
                 }

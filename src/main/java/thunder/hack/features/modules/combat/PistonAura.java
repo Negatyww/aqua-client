@@ -793,7 +793,7 @@ public final class PistonAura extends Module {
                     .sorted(Comparator.comparingDouble(Structure::getMaxRange))
                     .toList();
             if (!bestStructure.isEmpty()) {
-                Structure structure = bestStructure.getFirst();
+                Structure structure = bestStructure.get(0);
                 pistonPos = structure.getPistonPos();
                 crystalPos = structure.getCrystalPos();
                 redStonePos = structure.getRedStonePos();

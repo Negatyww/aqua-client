@@ -77,7 +77,7 @@ public class Speed extends Module {
 
     @EventHandler
     public void onSync(EventSync e) {
-        if (mc.player.isInFluid() && pauseInLiquids.getValue() || mc.player.isSneaking() && pauseWhileSneaking.getValue()) {
+        if ((mc.player.isTouchingWater() || mc.player.isInLava()) && pauseInLiquids.getValue() || mc.player.isSneaking() && pauseWhileSneaking.getValue()) {
             return;
         }
 
@@ -161,7 +161,7 @@ public class Speed extends Module {
 
     @Override
     public void onUpdate() {
-        if (mc.player.isInFluid() && pauseInLiquids.getValue() || mc.player.isSneaking() && pauseWhileSneaking.getValue()) {
+        if ((mc.player.isTouchingWater() || mc.player.isInLava()) && pauseInLiquids.getValue() || mc.player.isSneaking() && pauseWhileSneaking.getValue()) {
             return;
         }
 
@@ -240,7 +240,7 @@ public class Speed extends Module {
 
     @EventHandler
     public void onMove(EventMove event) {
-        if (mc.player.isInFluid() && pauseInLiquids.getValue() || mc.player.isSneaking() && pauseWhileSneaking.getValue()) {
+        if ((mc.player.isTouchingWater() || mc.player.isInLava()) && pauseInLiquids.getValue() || mc.player.isSneaking() && pauseWhileSneaking.getValue()) {
             return;
         }
         if (mode.getValue() != Mode.NCP && mode.getValue() != Mode.StrictStrafe) return;
